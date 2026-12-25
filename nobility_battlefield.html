@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>贵族战场 Nobility Battlefield - 1v1 联机原型</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- PeerJS WebRTC P2P Library -->
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <!-- Google Fonts: Ma Shan Zheng (Calligraphy for pieces & plaque) & Noto Serif SC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --gold-light: #f6d365;
+      --gold-dark: #b8860b;
+      --wood-dark: #2c1810;
+      --wood-mid: #4a2c1d;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #2b3a1e;
+      font-family: 'Noto Serif SC', serif;
+    }
+
+    .font-calligraphy {
+      font-family: 'Ma Shan Zheng', cursive, serif;
+    }
+
+    .font-english-title {
+      font-family: 'Cinzel Decorative', serif;
+    }
+
+    /* 顶部木质牌匾样式 */
+    .wooden-plaque {
+      background: radial-gradient(ellipse at center, #3e2315 0%, #241209 100%);
+      border: 4px solid #b58938;
+      box-shadow:
+        0 0 0 3px #1f1008,
+        inset 0 0 15px rgba(0, 0, 0, 0.85),
+        0 10px 25px rgba(0, 0, 0, 0.65);
+      border-radius: 22px;
+      position: relative;
+    }
+
+    .wooden-plaque::before {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border: 1.5px solid rgba(246, 211, 101, 0.45);
+      border-radius: 17px;
+      pointer-events: none;
+    }
+
+    /* 玩家头像框 */
+    .avatar-ring {
+      background: linear-gradient(135deg, #fceabb 0%, #f8b500 50%, #9c6b12 100%);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65), inset 0 0 6px rgba(255, 255, 255, 0.6);
+    }
+
+    /* 扑克花色装饰横条 */
+    .suit-banner {
+      background: linear-gradient(90deg, rgba(160, 120, 65, 0.1) 0%, #c9a66b 18%, #dfbe84 50%, #c9a66b 82%, rgba(160, 120, 65, 0.1) 100%);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.55);
+      border-top: 1px solid #f7e1b5;
+      border-bottom: 1px solid #755525;
+    }
+
+    /* 八边形切角九宫格 */
+    .octagon-slot {
+      clip-path: polygon(
+        14% 0%, 86% 0%,
+        100% 14%, 100% 86%,
+        86% 100%, 14% 100%,
+        0% 86%, 0% 14%
+      );
+      background: rgba(28, 22, 18, 0.68);
+      backdrop-filter: blur(1px);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .octagon-slot-border {
+      clip-path: polygon(
+        14% 0%, 86% 0%,
+        100% 14%, 100% 86%,
+        86% 100%, 14% 100%,
+        0% 86%, 0% 14%
+      );
+      background: rgba(185, 155, 110, 0.25);
+      padding: 2px;
+      transition: all 0.2s ease;
+    }
+
+    .octagon-slot-border.drag-over {
+      background: rgba(250, 204, 21, 0.95);
+      transform: scale(1.04);
+      box-shadow: 0 0 20px rgba(250, 204, 21, 0.8);
+    }
+
+    .octagon-slot-border.drag-over .octagon-slot {
+      background: rgba(65, 50, 25, 0.82);
+    }
+
+    /* 黑方棋子 (左侧房主) */
+    .piece-black {
+      background: radial-gradient(circle at 35% 30%, #383431 0%, #161413 70%, #090808 100%);
+      border: 3.5px solid #d49b35;
+      box-shadow:
+        0 0 0 2px #1a110a,
+        0 0 0 4px #b87a24,
+        inset 0 2px 6px rgba(255, 230, 170, 0.35),
+        0 8px 14px rgba(0, 0, 0, 0.65);
+      color: #f8f5ee;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+    }
+
+    /* 白方棋子 (右侧客机) */
+    .piece-white {
+      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #ebe3d5 70%, #cfc2ae 100%);
+      border: 3.5px solid #d97724;
+      box-shadow:
+        0 0 0 2px #2b180c,
+        0 0 0 4px #e5b54f,
+        inset 0 2px 6px rgba(255, 255, 255, 0.9),
+        0 8px 14px rgba(0, 0, 0, 0.65);
+      color: #1c1917;
+      text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);
+    }
+
+    .game-piece {
+      position: absolute;
+      width: clamp(56px, 7vw, 96px);
+      height: clamp(56px, 7vw, 96px);
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.16s ease;
+      z-index: 20;
+    }
+
+    /* The two reserve areas use five real, evenly spaced drop anchors. */
+    .piece-dock {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+      place-items: center;
+      gap: 8px;
+    }
+
+    .dock-anchor {
+      width: clamp(56px, 7vw, 96px);
+      height: clamp(56px, 7vw, 96px);
+    }
+
+    .dock-anchor:last-child {
+      grid-column: 1 / -1;
+    }
+
+    .game-piece:hover {
+      transform: scale(1.07);
+    }
+
+    .game-piece.dragging {
+      cursor: grabbing;
+      transform: scale(1.16) !important;
+      z-index: 9999 !important;
+      box-shadow: 0 18px 30px rgba(0, 0, 0, 0.75) !important;
+      transition: none !important;
+    }
+
+    .game-piece.locked {
+      cursor: not-allowed;
+      opacity: 0.92;
+    }
+
+    /* 震动提示动画 */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+
+    /* 落子光波动画 */
+    @keyframes dropPulse {
+      0% { transform: scale(1.22); }
+      60% { transform: scale(0.96); }
+      100% { transform: scale(1); }
+    }
+    .animate-drop {
+      animation: dropPulse 0.28s ease-out;
+    }
+
+    /* 滚动条美化（仅弹窗内部） */
+    .modal-scroll {
+      touch-action: pan-y;
+      user-select: auto;
+    }
+  </style>
+</head>
+<body class="w-screen h-screen relative overflow-hidden flex flex-col justify-between">
+
+  <!-- ==================== 1. 中世纪手绘村庄 SVG 背景 ==================== -->
+  <div class="fixed inset-0 pointer-events-none z-0">
+    <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+      <defs>
+        <!-- 草地纹理渐变 -->
+        <radialGradient id="grassGrad" cx="50%" cy="50%" r="70%">
+          <stop offset="0%" stop-color="#6b8e3e" />
+          <stop offset="65%" stop-color="#4e6e29" />
+          <stop offset="100%" stop-color="#354d1a" />
+        </radialGradient>
+        <!-- 土路渐变 -->
+        <radialGradient id="dirtGrad" cx="50%" cy="48%" r="48%">
+          <stop offset="0%" stop-color="#b58d5e" />
+          <stop offset="60%" stop-color="#9e7648" />
+          <stop offset="100%" stop-color="#7c5a32" />
+        </radialGradient>
+        <!-- 屋顶阴影 -->
+        <filter id="dropShadow" x="-15%" y="-15%" width="130%" height="130%">
+          <feDropShadow dx="4" dy="8" stdDeviation="5" flood-color="#1b140c" flood-opacity="0.55" />
+        </filter>
+      </defs>
+
+      <!-- 草地基底 -->
+      <rect width="1280" height="720" fill="url(#grassGrad)" />
+
+      <!-- 农田与草丛色块 -->
+      <path d="M0,0 L350,0 L280,220 L0,250 Z" fill="#5b7d31" opacity="0.7" />
+      <path d="M950,0 L1280,0 L1280,280 L1020,210 Z" fill="#466423" opacity="0.75" />
+      <path d="M920,480 L1280,440 L1280,720 L880,720 Z" fill="#5d7f32" opacity="0.7" />
+
+      <!-- 村庄泥土主干道与中央广场 -->
+      <path d="M-20,380 Q240,340 420,260 T880,250 Q1080,290 1300,240 L1300,330 Q1080,370 900,340 L920,560 Q640,630 340,560 L260,740 L160,740 L250,510 Q120,460 -20,470 Z"
+            fill="url(#dirtGrad)" stroke="#6c4d2b" stroke-width="4" />
+      <!-- 中央广场圆形土场 -->
+      <ellipse cx="640" cy="395" rx="340" ry="245" fill="url(#dirtGrad)" />
+      <ellipse cx="640" cy="395" rx="320" ry="225" fill="#a88052" opacity="0.5" />
+
+      <!-- 左上角房屋（斜向红瓦屋顶） -->
+      <g transform="translate(360, 75) rotate(28)" filter="url(#dropShadow)">
+        <rect x="-75" y="-50" width="150" height="100" rx="4" fill="#8b4526" stroke="#2c160b" stroke-width="3" />
+        <rect x="-75" y="-50" width="150" height="50" fill="#a85632" stroke="#2c160b" stroke-width="2" />
+        <line x1="-75" y1="0" x2="75" y2="0" stroke="#3d1e10" stroke-width="4" />
+        <!-- 烟囱 -->
+        <rect x="25" y="-32" width="22" height="22" fill="#5c4b41" stroke="#221812" stroke-width="2.5" />
+      </g>
+
+      <!-- 左侧边缘蓝灰屋顶房屋 -->
+      <g transform="translate(20, 420) rotate(-18)" filter="url(#dropShadow)">
+        <rect x="-65" y="-95" width="130" height="190" fill="#52657a" stroke="#1e2630" stroke-width="3" />
+        <line x1="0" y1="-95" x2="0" y2="95" stroke="#27323f" stroke-width="4" />
+      </g>
+
+      <!-- 左下角大型村舍（带侧翼） -->
+      <g transform="translate(150, 625) rotate(-25)" filter="url(#dropShadow)">
+        <rect x="-110" y="-65" width="220" height="130" fill="#9c522b" stroke="#2b1408" stroke-width="3.5" />
+        <line x1="-110" y1="0" x2="110" y2="0" stroke="#3b1b0b" stroke-width="4" />
+        <rect x="30" y="25" width="85" height="75" fill="#7d4121" stroke="#2b1408" stroke-width="3" />
+      </g>
+
+      <!-- 右上角小屋 -->
+      <g transform="translate(930, 80) rotate(22)" filter="url(#dropShadow)">
+        <rect x="-60" y="-42" width="120" height="84" fill="#8e4928" stroke="#2b1408" stroke-width="3" />
+        <line x1="-60" y1="0" x2="60" y2="0" stroke="#3b1b0b" stroke-width="3.5" />
+      </g>
+
+      <!-- 右侧蓝顶长屋 -->
+      <g transform="translate(1055, 365) rotate(16)" filter="url(#dropShadow)">
+        <rect x="-48" y="-85" width="96" height="170" fill="#4c6b8a" stroke="#1b2836" stroke-width="3" />
+        <line x1="0" y1="-85" x2="0" y2="85" stroke="#253647" stroke-width="4" />
+      </g>
+
+      <!-- 右下角双栋木屋 -->
+      <g transform="translate(1020, 635) rotate(-22)" filter="url(#dropShadow)">
+        <rect x="-95" y="-55" width="190" height="110" fill="#9e542d" stroke="#2b1408" stroke-width="3.5" />
+        <line x1="-95" y1="0" x2="95" y2="0" stroke="#3b1b0b" stroke-width="4" />
+      </g>
+      <g transform="translate(1210, 560) rotate(18)" filter="url(#dropShadow)">
+        <rect x="-70" y="-60" width="140" height="120" fill="#874624" stroke="#2b1408" stroke-width="3" />
+        <line x1="0" y1="-60" x2="0" y2="60" stroke="#3b1b0b" stroke-width="3.5" />
+      </g>
+
+      <!-- 集市遮阳棚装饰 (贴合设计图) -->
+      <!-- 左上橙白遮阳棚 -->
+      <g transform="translate(365, 235) rotate(32)" filter="url(#dropShadow)">
+        <rect x="-36" y="-22" width="72" height="44" rx="3" fill="#e67e22" stroke="#3d220a" stroke-width="2" />
+        <rect x="-24" y="-22" width="12" height="44" fill="#f8f1e5" />
+        <rect x="0" y="-22" width="12" height="44" fill="#f8f1e5" />
+        <rect x="24" y="-22" width="10" height="44" fill="#f8f1e5" />
+      </g>
+
+      <!-- 右上红棕条纹棚 -->
+      <g transform="translate(865, 235) rotate(34)" filter="url(#dropShadow)">
+        <rect x="-45" y="-26" width="90" height="52" rx="3" fill="#8c3b2b" stroke="#2b120d" stroke-width="2" />
+        <line x1="-30" y1="-26" x2="-30" y2="26" stroke="#d9a08b" stroke-width="6" />
+        <line x1="-10" y1="-26" x2="-10" y2="26" stroke="#d9a08b" stroke-width="6" />
+        <line x1="10" y1="-26" x2="10" y2="26" stroke="#d9a08b" stroke-width="6" />
+        <line x1="30" y1="-26" x2="30" y2="26" stroke="#d9a08b" stroke-width="6" />
+      </g>
+
+      <!-- 右侧蓝白条纹棚 -->
+      <g transform="translate(875, 435) rotate(-14)" filter="url(#dropShadow)">
+        <rect x="-34" y="-44" width="68" height="88" rx="3" fill="#3b5978" stroke="#182533" stroke-width="2" />
+        <line x1="-34" y1="-25" x2="34" y2="-25" stroke="#cbd5e1" stroke-width="6" />
+        <line x1="-34" y1="0" x2="34" y2="0" stroke="#cbd5e1" stroke-width="6" />
+        <line x1="-34" y1="25" x2="34" y2="25" stroke="#cbd5e1" stroke-width="6" />
+      </g>
+
+      <!-- 中央水井 (位于5号格下方) -->
+      <g transform="translate(640, 375)" filter="url(#dropShadow)">
+        <circle cx="0" cy="12" r="44" fill="#6b7280" stroke="#27272a" stroke-width="3" />
+        <circle cx="0" cy="12" r="30" fill="#1e293b" />
+        <!-- 水井木顶 -->
+        <rect x="-34" y="-28" width="68" height="42" rx="3" fill="#993d29" stroke="#2b110b" stroke-width="2.5" />
+        <line x1="-20" y1="-28" x2="-20" y2="14" stroke="#592014" stroke-width="2" />
+        <line x1="0" y1="-28" x2="0" y2="14" stroke="#592014" stroke-width="2" />
+        <line x1="20" y1="-28" x2="20" y2="14" stroke="#592014" stroke-width="2" />
+      </g>
+
+      <!-- 左下红白八角马戏/集市帐篷 (位于7号格下方) -->
+      <g transform="translate(430, 560)" filter="url(#dropShadow)">
+        <circle cx="0" cy="0" r="48" fill="#d94e34" stroke="#3b160e" stroke-width="2.5" />
+        <path d="M0,0 L-48,0 A48,48 0 0,1 -34,-34 Z" fill="#f5efe6" />
+        <path d="M0,0 L0,-48 A48,48 0 0,1 34,-34 Z" fill="#f5efe6" />
+        <path d="M0,0 L48,0 A48,48 0 0,1 34,34 Z" fill="#f5efe6" />
+        <path d="M0,0 L0,48 A48,48 0 0,1 -34,34 Z" fill="#f5efe6" />
+        <circle cx="0" cy="0" r="8" fill="#f59e0b" stroke="#3b160e" stroke-width="2" />
+      </g>
+
+      <!-- 散落树木装饰 -->
+      <g fill="#2d4c1e" stroke="#182b10" stroke-width="2">
+        <circle cx="315" cy="35" r="24" />
+        <circle cx="340" cy="48" r="18" fill="#3a6127" />
+        <circle cx="815" cy="30" r="22" />
+        <circle cx="1140" cy="120" r="32" />
+        <circle cx="1175" cy="145" r="24" fill="#3d6629" />
+        <circle cx="1220" cy="270" r="30" />
+        <circle cx="945" cy="545" r="22" />
+        <circle cx="52" cy="195" r="26" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- ==================== 2. 顶部区域：左侧玩家 + 牌匾 + 右侧玩家 ==================== -->
+  <header class="relative z-30 w-full px-3 sm:px-8 pt-2 sm:pt-3 flex items-start justify-between pointer-events-none">
+
+    <!-- 左侧玩家档案 (Host / 黑方) -->
+    <div id="left-player-card" class="flex flex-col items-center pointer-events-auto group">
+      <div class="relative">
+        <!-- 主动方标识徽章 -->
+        <span id="left-role-badge" class="hidden absolute -top-1 -left-2 z-20 bg-amber-500 text-stone-950 text-[10px] sm:text-xs font-black px-2 py-0.5 rounded-full shadow border border-amber-200">
+          我方(黑)
+        </span>
+        <div class="avatar-ring w-16 h-16 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full p-1 sm:p-1.5 flex items-center justify-center overflow-hidden">
+          <img id="left-avatar-img" src="" alt="左侧玩家头像" class="w-full h-full object-cover rounded-full bg-stone-900" />
+        </div>
+      </div>
+      <!-- 扑克花色装饰条 -->
+      <div class="suit-banner -mt-2.5 z-10 px-3 sm:px-5 py-0.5 rounded-full flex items-center gap-1.5 sm:gap-2.5 text-[10px] sm:text-xs text-stone-800 font-bold">
+        <span>♠</span><span>♥</span><span>♣</span><span>♦</span><span>♠</span>
+      </div>
+      <!-- 玩家昵称 -->
+      <div class="mt-1 px-3 py-0.5 rounded bg-black/55 backdrop-blur-xs border border-amber-500/30">
+        <span id="left-player-name" class="text-white font-bold text-xs sm:text-base tracking-wide drop-shadow">模拟器</span>
+      </div>
+    </div>
+
+    <!-- 中央木质标题牌匾 & 联机状态胶囊 -->
+    <div class="flex flex-col items-center pointer-events-auto mt-0.5">
+      <div class="wooden-plaque px-5 py-1.5 sm:px-10 sm:py-2.5 flex flex-col items-center">
+        <h1 class="font-calligraphy text-2xl sm:text-4xl md:text-[42px] leading-none text-transparent bg-clip-text bg-gradient-to-b from-[#fff1b8] via-[#e5b34b] to-[#9e6b19] drop-shadow-[0_2px_3px_rgba(0,0,0,0.95)] tracking-widest">
+          贵族战场
+        </h1>
+        <p class="font-english-title text-[9px] sm:text-xs md:text-sm text-[#e5c17b] tracking-[0.15em] mt-0.5 sm:mt-1 drop-shadow">
+          Nobility Battlefield
+        </p>
+      </div>
+
+      <!-- 联机状态与房间号快捷条 -->
+      <div id="connection-pill" onclick="openLobbyModal()"
+           class="mt-1.5 cursor-pointer bg-stone-900/85 hover:bg-stone-800/95 border border-amber-500/50 text-amber-100 px-3 py-1 rounded-full text-[11px] sm:text-xs flex items-center gap-2 shadow-lg transition">
+        <span id="status-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <span id="status-text">未联机 · 点击设置/连线</span>
+        <button id="quick-copy-btn" onclick="event.stopPropagation(); copyRoomCode();"
+                class="hidden bg-amber-500/20 hover:bg-amber-500/40 text-amber-300 border border-amber-400/40 px-1.5 py-0.2 rounded text-[10px]">
+          复制房号
+        </button>
+      </div>
+    </div>
+
+    <!-- 右侧玩家档案 (Guest / 白方) -->
+    <div id="right-player-card" class="flex flex-col items-center pointer-events-auto">
+      <div class="relative">
+        <span id="right-role-badge" class="hidden absolute -top-1 -right-2 z-20 bg-orange-500 text-white text-[10px] sm:text-xs font-black px-2 py-0.5 rounded-full shadow border border-orange-200">
+          我方(白)
+        </span>
+        <div class="avatar-ring w-16 h-16 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full p-1 sm:p-1.5 flex items-center justify-center overflow-hidden">
+          <img id="right-avatar-img" src="" alt="右侧玩家头像" class="w-full h-full object-cover rounded-full bg-pink-100" />
+        </div>
+      </div>
+      <!-- 扑克花色装饰条 -->
+      <div class="suit-banner -mt-2.5 z-10 px-3 sm:px-5 py-0.5 rounded-full flex items-center gap-1.5 sm:gap-2.5 text-[10px] sm:text-xs text-stone-800 font-bold">
+        <span>♠</span><span>♥</span><span>♣</span><span>♦</span><span>♠</span>
+      </div>
+      <!-- 玩家昵称 -->
+      <div class="mt-1 px-3 py-0.5 rounded bg-black/55 backdrop-blur-xs border border-amber-500/30 flex items-center gap-1.5">
+        <span id="right-player-name" class="text-white font-bold text-xs sm:text-base tracking-wide drop-shadow">等待加入...</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 3. 主战场区域：左侧黑棋备战区 + 中央九宫格 + 右侧白棋备战区 ==================== -->
+  <main id="battlefield-area" class="relative z-20 flex-1 w-full max-w-[1360px] mx-auto px-2 sm:px-6 flex items-center justify-between">
+
+    <!-- 左侧备战区（黑底金边 5 枚棋子，贴合设计图错落位置） -->
+    <div id="dock-left" data-dock="left"
+         class="piece-dock relative w-[24%] sm:w-[25%] h-[68vh] max-h-[460px] rounded-3xl transition-colors">
+      <!-- 提示微弱外框（拖拽归位时可见） -->
+      <div id="dock-left-highlight" class="absolute inset-1 rounded-3xl border-2 border-dashed border-amber-400/0 pointer-events-none transition-all"></div>
+
+      <!-- 5个预设槽位，精确还原设计图中的错落排布 -->
+      <div class="dock-anchor" data-home-for="L_bo"></div>
+      <div class="dock-anchor" data-home-for="L_nan"></div>
+      <div class="dock-anchor" data-home-for="L_zi"></div>
+      <div class="dock-anchor" data-home-for="L_hou"></div>
+      <div class="dock-anchor" data-home-for="L_gong"></div>
+    </div>
+
+    <!-- 中央 3x3 九宫格棋盘 -->
+    <div class="relative flex flex-col items-center justify-center">
+      <div id="board-grid"
+           class="grid grid-cols-3 gap-2 sm:gap-3.5 md:gap-4 p-2 sm:p-3">
+        <!-- 9个八边形格子通过 JS 动态生成 1~9 -->
+      </div>
+    </div>
+
+    <!-- 右侧备战区（白底红金双圈 5 枚棋子，贴合设计图错落位置） -->
+    <div id="dock-right" data-dock="right"
+         class="piece-dock relative w-[24%] sm:w-[25%] h-[68vh] max-h-[460px] rounded-3xl transition-colors">
+      <div id="dock-right-highlight" class="absolute inset-1 rounded-3xl border-2 border-dashed border-orange-400/0 pointer-events-none transition-all"></div>
+
+      <!-- 5个预设槽位，精确还原设计图中的错落排布 -->
+      <div class="dock-anchor" data-home-for="R_hou"></div>
+      <div class="dock-anchor" data-home-for="R_nan"></div>
+      <div class="dock-anchor" data-home-for="R_zi"></div>
+      <div class="dock-anchor" data-home-for="R_gong"></div>
+      <div class="dock-anchor" data-home-for="R_bo"></div>
+    </div>
+
+    <!-- 所有棋子实例挂载层（方便自由平滑跨区拖拽） -->
+    <div id="pieces-layer" class="fixed inset-0 pointer-events-none z-30"></div>
+  </main>
+
+  <!-- ==================== 4. 底部快捷操作工具栏 ==================== -->
+  <footer class="relative z-30 pb-2.5 sm:pb-4 px-4 flex items-center justify-center gap-2 sm:gap-4 pointer-events-auto">
+    <button onclick="requestResetBoard()"
+            class="bg-stone-900/85 hover:bg-stone-800 active:scale-95 text-amber-200 border border-amber-500/50 px-3.5 py-1.5 sm:px-5 sm:py-2 rounded-full text-xs sm:text-sm font-bold shadow-lg flex items-center gap-1.5 transition">
+      <span>↺</span> 重置棋盘
+    </button>
+
+    <button onclick="openLobbyModal()"
+            class="bg-gradient-to-r from-amber-700 to-amber-600 hover:from-amber-600 hover:to-amber-500 active:scale-95 text-white border border-amber-300/60 px-4 py-1.5 sm:px-6 sm:py-2 rounded-full text-xs sm:text-sm font-bold shadow-lg flex items-center gap-1.5 transition">
+      <span>⚔️</span> 联机大厅 / 角色设置
+    </button>
+  </footer>
+
+  <!-- ==================== 5. 联机大厅与角色设置弹窗 ==================== -->
+  <div id="lobby-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="modal-scroll relative w-full max-w-lg max-h-[92vh] overflow-y-auto bg-gradient-to-b from-[#2e1b12] to-[#1c100a] border-2 border-amber-500/70 rounded-2xl shadow-2xl p-5 sm:p-6 text-amber-50">
+
+      <!-- 关闭按钮 -->
+      <button onclick="closeLobbyModal()" title="返回战场"
+              class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-stone-800/90 hover:bg-stone-700 text-amber-200 flex items-center justify-center border border-amber-500/30 text-sm">
+        ✕
+      </button>
+
+      <!-- 标题 -->
+      <div class="text-center mb-4">
+        <h2 class="font-calligraphy text-3xl text-amber-300 tracking-wider">贵族战场 · 联机大厅</h2>
+        <p class="text-xs text-amber-200/70 mt-1">P2P 浏览器直连 · 自定义头像同步 · 自由布阵测试</p>
+      </div>
+
+      <!-- 第一步：我的玩家名片设置 -->
+      <div class="bg-black/35 border border-amber-500/30 rounded-xl p-4 mb-4">
+        <div class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-3 flex items-center justify-between">
+          <span>① 设置我的头像与昵称</span>
+          <span class="text-[11px] text-amber-200/60 font-normal">自动压缩并同步给对手</span>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <!-- 当前预览头像 -->
+          <div class="relative shrink-0">
+            <div class="avatar-ring w-16 h-16 sm:w-20 sm:h-20 rounded-full p-1 overflow-hidden">
+              <img id="my-avatar-preview" src="" alt="我的头像" class="w-full h-full object-cover rounded-full bg-stone-800" />
+            </div>
+            <label for="avatar-upload-input"
+                   class="mt-1.5 block text-center cursor-pointer bg-amber-600/80 hover:bg-amber-500 text-white text-[11px] py-0.5 px-2 rounded-full shadow">
+              上传图片
+            </label>
+            <input id="avatar-upload-input" type="file" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)" />
+          </div>
+
+          <!-- 昵称输入与预设头像 -->
+          <div class="flex-1 space-y-2.5">
+            <div>
+              <label class="block text-xs text-amber-200/80 mb-1">玩家昵称</label>
+              <input id="my-nickname-input" type="text" maxlength="12" value="模拟器" placeholder="输入你的昵称..."
+                     oninput="handleNicknameChange(this.value)"
+                     class="w-full bg-stone-900/90 border border-amber-500/40 focus:border-amber-400 focus:outline-none rounded-lg px-3 py-1.5 text-sm text-white" />
+            </div>
+
+            <div>
+              <span class="block text-[11px] text-amber-200/70 mb-1">或选择内置贵族猫咪头像：</span>
+              <div id="preset-avatars" class="flex items-center gap-2">
+                <!-- JS 动态插入4个内置可爱猫咪SVG头像 -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第二步：选择联机方式 -->
+      <div class="space-y-3">
+        <!-- 选项 A: 创建房间 (左侧黑方房主) -->
+        <div class="bg-black/35 border border-amber-500/30 rounded-xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <h3 class="font-bold text-sm text-amber-300">② 创建房间（执左侧黑棋 · 房主）</h3>
+              <p class="text-[11px] text-amber-100/65">生成房间号发给好友，等待对方连线进入</p>
+            </div>
+            <button id="create-room-btn" onclick="createRoom()"
+                    class="bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-stone-950 font-black text-xs px-4 py-2 rounded-lg shadow transition shrink-0">
+              创建房间
+            </button>
+          </div>
+
+          <!-- 创建成功后的房间号展示区 -->
+          <div id="host-room-box" class="hidden mt-3 pt-3 border-t border-amber-500/20 flex items-center justify-between gap-2 bg-stone-900/80 p-2.5 rounded-lg">
+            <div>
+              <div class="text-[10px] text-amber-300/70">你的房间号（发给好友）：</div>
+              <div id="display-room-id" class="font-mono text-base sm:text-lg font-black text-amber-300 tracking-wider select-all">---</div>
+            </div>
+            <button onclick="copyRoomCode()"
+                    class="bg-amber-500/25 hover:bg-amber-500/40 border border-amber-400/50 text-amber-200 text-xs font-bold px-3 py-1.5 rounded-lg transition">
+              📋 复制房号
+            </button>
+          </div>
+        </div>
+
+        <!-- 选项 B: 加入房间 (右侧白方客机) -->
+        <div class="bg-black/35 border border-orange-500/30 rounded-xl p-4">
+          <h3 class="font-bold text-sm text-orange-300 mb-1">③ 加入好友房间（执右侧白棋）</h3>
+          <p class="text-[11px] text-amber-100/65 mb-2.5">输入房主分享的房间号（如 NB-8848）</p>
+          <div class="flex items-center gap-2">
+            <input id="join-room-input" type="text" placeholder="输入房间号..."
+                   class="flex-1 bg-stone-900/90 border border-orange-500/40 focus:border-orange-400 focus:outline-none rounded-lg px-3 py-2 text-sm text-white font-mono uppercase" />
+            <button id="join-room-btn" onclick="joinRoom()"
+                    class="bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white font-bold text-xs px-4 py-2 rounded-lg shadow transition shrink-0">
+              连接进入
+            </button>
+          </div>
+        </div>
+
+        <!-- 选项 C: 本地单人沙盒测试 -->
+        <div class="pt-1 flex items-center justify-between gap-3">
+          <button onclick="startLocalSandbox()"
+                  class="w-full bg-stone-800/90 hover:bg-stone-700 border border-stone-600 text-amber-100/90 text-xs font-bold py-2.5 rounded-xl transition">
+            🎮 本地单人试玩模式（无需联网，左右棋子均可自由拖动测试）
+          </button>
+        </div>
+      </div>
+
+      <!-- 底部联机日志提示 -->
+      <div id="lobby-log" class="mt-3 text-center text-xs text-amber-300/90 min-h-[18px]"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. 全局轻提示 Toast ==================== -->
+  <div id="toast-container" class="fixed bottom-16 left-1/2 -translate-x-1/2 z-[100] pointer-events-none flex flex-col items-center gap-2"></div>
+
+  <!-- ==================== 7. 核心逻辑脚本 ==================== -->
+  <script>
+    /**
+     * 内置可爱猫咪矢量头像（Base64 Data URI 工厂，还原设计图左右猫咪风格）
+     */
+    const PRESET_AVATARS = [
+      // 1. 左侧同款：棕白花纹手柄猫猫
+      `data:image/svg+xml;utf8,` + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+          <rect width="120" height="120" fill="#18181b"/>
+          <circle cx="25" cy="30" r="3" fill="#fde047"/><circle cx="95" cy="25" r="2.5" fill="#fde047"/>
+          <path d="M25,52 L20,20 L48,36 Z" fill="#a16236" stroke="#27160c" stroke-width="3"/>
+          <path d="M95,52 L100,20 L72,36 Z" fill="#f5efe6" stroke="#27160c" stroke-width="3"/>
+          <ellipse cx="60" cy="64" rx="40" ry="34" fill="#f5efe6" stroke="#27160c" stroke-width="3"/>
+          <path d="M23,55 Q42,32 60,48 L60,30 Q35,30 23,55 Z" fill="#a16236"/>
+          <circle cx="44" cy="62" r="4.5" fill="#1c1917"/><circle cx="76" cy="62" r="4.5" fill="#1c1917"/>
+          <path d="M53,70 Q60,76 60,70 Q60,76 67,70" fill="none" stroke="#1c1917" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="35,74 42,76 38,83 32,79" fill="#facc15"/>
+          <rect x="36" y="92" width="48" height="22" rx="8" fill="#9ca3af" stroke="#18181b" stroke-width="2.5"/>
+          <circle cx="48" cy="103" r="5" fill="#374151"/><circle cx="74" cy="101" r="3.5" fill="#ef4444"/>
+        </svg>
+      `),
+      // 2. 右侧同款：粉蓝高礼帽魔术猫
+      `data:image/svg+xml;utf8,` + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+          <rect width="120" height="120" fill="#f9a8d4"/>
+          <path d="M26,56 L22,26 L48,40 Z" fill="#c084fc" stroke="#1e1b4b" stroke-width="3"/>
+          <path d="M94,56 L98,26 L72,40 Z" fill="#7dd3fc" stroke="#1e1b4b" stroke-width="3"/>
+          <ellipse cx="60" cy="68" rx="38" ry="32" fill="#bae6fd" stroke="#1e1b4b" stroke-width="3"/>
+          <path d="M60,36 A38,32 0 0,0 60,100 Z" fill="#d8b4fe"/>
+          <g transform="translate(76,22) rotate(18)">
+            <rect x="-14" y="-18" width="28" height="24" rx="2" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+            <rect x="-14" y="-2" width="28" height="5" fill="#38bdf8"/>
+            <ellipse cx="0" cy="6" rx="22" ry="5" fill="#1e293b"/>
+          </g>
+          <circle cx="44" cy="64" r="9" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+          <circle cx="44" cy="64" r="3.5" fill="#1e1b4b"/><circle cx="76" cy="64" r="3.5" fill="#1e1b4b"/>
+          <path d="M54,73 Q60,79 60,73 Q60,79 66,73" fill="none" stroke="#1e1b4b" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      `),
+      // 3. 皇家金冠白猫
+      `data:image/svg+xml;utf8,` + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+          <rect width="120" height="120" fill="#312e81"/>
+          <path d="M28,55 L24,25 L50,40 Z" fill="#fff" stroke="#1e1b4b" stroke-width="3"/>
+          <path d="M92,55 L96,25 L70,40 Z" fill="#fff" stroke="#1e1b4b" stroke-width="3"/>
+          <ellipse cx="60" cy="68" rx="38" ry="32" fill="#ffffff" stroke="#1e1b4b" stroke-width="3"/>
+          <polygon points="42,36 48,18 60,30 72,18 78,36" fill="#facc15" stroke="#854d0e" stroke-width="2"/>
+          <circle cx="45" cy="64" r="4" fill="#1e1b4b"/><circle cx="75" cy="64" r="4" fill="#1e1b4b"/>
+          <ellipse cx="60" cy="71" rx="4" ry="3" fill="#fb7185"/>
+        </svg>
+      `),
+      // 4. 骑士黑猫
+      `data:image/svg+xml;utf8,` + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+          <rect width="120" height="120" fill="#7c2d12"/>
+          <path d="M28,55 L24,24 L50,40 Z" fill="#27272a" stroke="#09090b" stroke-width="3"/>
+          <path d="M92,55 L96,24 L70,40 Z" fill="#27272a" stroke="#09090b" stroke-width="3"/>
+          <ellipse cx="60" cy="68" rx="38" ry="32" fill="#27272a" stroke="#09090b" stroke-width="3"/>
+          <circle cx="45" cy="64" r="5" fill="#facc15"/><circle cx="75" cy="64" r="5" fill="#facc15"/>
+          <path d="M52,75 Q60,81 68,75" fill="none" stroke="#facc15" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      `)
+    ];
+
+    /**
+     * 游戏棋子初始配置（10枚棋子：左右各5枚 公/侯/伯/子/男）
+     */
+    const INITIAL_PIECES = [
+      { id: 'L_gong', side: 'left', label: '公', location: 'dock' },
+      { id: 'L_hou',  side: 'left', label: '侯', location: 'dock' },
+      { id: 'L_bo',   side: 'left', label: '伯', location: 'dock' },
+      { id: 'L_zi',   side: 'left', label: '子', location: 'dock' },
+      { id: 'L_nan',  side: 'left', label: '男', location: 'dock' },
+
+      { id: 'R_gong', side: 'right', label: '公', location: 'dock' },
+      { id: 'R_hou',  side: 'right', label: '侯', location: 'dock' },
+      { id: 'R_bo',   side: 'right', label: '伯', location: 'dock' },
+      { id: 'R_zi',   side: 'right', label: '子', location: 'dock' },
+      { id: 'R_nan',  side: 'right', label: '男', location: 'dock' },
+    ];
+
+    /**
+     * 全局应用状态
+     */
+    const state = {
+      mode: 'sandbox', // 'sandbox' | 'host' | 'guest'
+      roomId: '',
+      peer: null,
+      conn: null,
+      connected: false,
+      myProfile: {
+        name: '模拟器',
+        avatar: PRESET_AVATARS[0]
+      },
+      leftPlayer: {
+        name: '模拟器',
+        avatar: PRESET_AVATARS[0]
+      },
+      rightPlayer: {
+        name: '狗子',
+        avatar: PRESET_AVATARS[1]
+      },
+      // pieceId -> 'dock' | 1..9
+      pieces: {}
+    };
+
+    // 初始化棋子映射
+    INITIAL_PIECES.forEach(p => {
+      state.pieces[p.id] = 'dock';
+    });
+
+    /**
+     * 页面初始化
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderBoardSlots();
+      renderPresetAvatars();
+      createPieceElements();
+      syncProfileToUI();
+      layoutAllPieces(false);
+
+      // 窗口大小变化时重新对齐所有棋子坐标
+      window.addEventListener('resize', () => {
+        layoutAllPieces(false);
+      });
+    });
+
+    /**
+     * 生成 3x3 九宫格八边形槽位 (1~9)
+     */
+    function renderBoardSlots() {
+      const grid = document.getElementById('board-grid');
+      grid.innerHTML = '';
+      for (let i = 1; i <= 9; i++) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'octagon-slot-border w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32 lg:w-36 lg:h-36';
+        wrapper.dataset.slot = String(i);
+
+        const slot = document.createElement('div');
+        slot.className = 'octagon-slot w-full h-full relative flex items-center justify-center';
+
+        const num = document.createElement('span');
+        num.textContent = i;
+        num.className = 'absolute bottom-1.5 right-3 sm:bottom-2 sm:right-3.5 text-[#d6c7b2]/80 font-bold text-xs sm:text-base md:text-lg pointer-events-none';
+
+        slot.appendChild(num);
+        wrapper.appendChild(slot);
+        grid.appendChild(wrapper);
+      }
+    }
+
+    /**
+     * 渲染大厅里的预设头像按钮
+     */
+    function renderPresetAvatars() {
+      const container = document.getElementById('preset-avatars');
+      container.innerHTML = '';
+      PRESET_AVATARS.forEach((src, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-9 h-9 rounded-full overflow-hidden border-2 border-amber-400/60 hover:border-amber-300 hover:scale-110 transition';
+        btn.innerHTML = `<img src="${src}" class="w-full h-full object-cover" />`;
+        btn.onclick = () => {
+          state.myProfile.avatar = src;
+          document.getElementById('my-avatar-preview').src = src;
+          applyMyProfileToSide();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    /**
+     * 本地图片上传并自动裁剪压缩为 128x128 JPEG Base64 (便于通过 PeerJS 传输)
+     */
+    function handleAvatarUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const size = 128;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+
+          // 居中正方形裁剪
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+
+          const compressedBase64 = canvas.toDataURL('image/jpeg', 0.78);
+          state.myProfile.avatar = compressedBase64;
+          document.getElementById('my-avatar-preview').src = compressedBase64;
+          applyMyProfileToSide();
+          showToast('头像已更新并压缩准备同步');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /**
+     * 昵称实时更新
+     */
+    function handleNicknameChange(val) {
+      const trimmed = val.trim() || '无名贵族';
+      state.myProfile.name = trimmed;
+      applyMyProfileToSide();
+    }
+
+    /**
+     * 将“我的名片”应用到对应阵营，若已联机则立即发给对手
+     */
+    function applyMyProfileToSide() {
+      if (state.mode === 'guest') {
+        state.rightPlayer = { ...state.myProfile };
+      } else {
+        // sandbox 或 host 默认修改左侧
+        state.leftPlayer = { ...state.myProfile };
+      }
+      syncProfileToUI();
+
+      if (state.connected && state.conn) {
+        sendPeerMessage({
+          type: 'PROFILE_UPDATE',
+          side: state.mode === 'guest' ? 'right' : 'left',
+          profile: state.myProfile
+        });
+      }
+    }
+
+    /**
+     * 将双方头像、昵称、阵营标识同步渲染到页面顶部
+     */
+    function syncProfileToUI() {
+      document.getElementById('my-avatar-preview').src = state.myProfile.avatar;
+      document.getElementById('left-avatar-img').src = state.leftPlayer.avatar;
+      document.getElementById('left-player-name').textContent = state.leftPlayer.name;
+
+      document.getElementById('right-avatar-img').src = state.rightPlayer.avatar;
+      document.getElementById('right-player-name').textContent = state.rightPlayer.name;
+
+      const leftBadge = document.getElementById('left-role-badge');
+      const rightBadge = document.getElementById('right-role-badge');
+
+      if (state.mode === 'host') {
+        leftBadge.classList.remove('hidden');
+        rightBadge.classList.add('hidden');
+      } else if (state.mode === 'guest') {
+        leftBadge.classList.add('hidden');
+        rightBadge.classList.remove('hidden');
+      } else {
+        leftBadge.classList.add('hidden');
+        rightBadge.classList.add('hidden');
+      }
+
+      updatePiecePermissions();
+    }
+
+    /**
+     * 创建 10 枚棋子 DOM 元素并绑定 Pointer 拖拽事件
+     */
+    function createPieceElements() {
+      const layer = document.getElementById('pieces-layer');
+      layer.innerHTML = '';
+
+      INITIAL_PIECES.forEach(piece => {
+        const el = document.createElement('div');
+        el.id = `piece-${piece.id}`;
+        el.dataset.pieceId = piece.id;
+        el.dataset.side = piece.side;
+        el.className = `game-piece pointer-events-auto font-calligraphy text-2xl sm:text-4xl md:text-[42px] w-14 h-14 sm:w-20 sm:h-20 md:w-24 md:h-24 ${
+          piece.side === 'left' ? 'piece-black' : 'piece-white'
+        }`;
+        el.textContent = piece.label;
+
+        setupPieceDrag(el, piece);
+        layer.appendChild(el);
+      });
+    }
+
+    /**
+     * 更新棋子可操作性样式（联机时只能拖动自己阵营的棋子）
+     */
+    function updatePiecePermissions() {
+      INITIAL_PIECES.forEach(piece => {
+        const el = document.getElementById(`piece-${piece.id}`);
+        if (!el) return;
+        const canDrag = canControlSide(piece.side);
+        if (canDrag) {
+          el.classList.remove('locked');
+        } else {
+          el.classList.add('locked');
+        }
+      });
+    }
+
+    function canControlSide(side) {
+      if (state.mode === 'sandbox') return true;
+      if (state.mode === 'host' && side === 'left') return true;
+      if (state.mode === 'guest' && side === 'right') return true;
+      return false;
+    }
+
+    /**
+     * 核心拖拽逻辑 (兼容鼠标与触屏 Pointer Events)
+     */
+    let activeDrag = null;
+    let lastDragBroadcastTime = 0;
+
+    function setupPieceDrag(el, piece) {
+      el.addEventListener('pointerdown', (e) => {
+        if (!canControlSide(piece.side)) {
+          el.classList.remove('animate-shake');
+          void el.offsetWidth;
+          el.classList.add('animate-shake');
+          showToast(state.mode === 'host' ? '你是左侧黑方，只能拖动黑色棋子！' : '你是右侧白方，只能拖动白色棋子！');
+          return;
+        }
+
+        e.preventDefault();
+        el.setPointerCapture(e.pointerId);
+
+        const rect = el.getBoundingClientRect();
+        activeDrag = {
+          piece,
+          el,
+          pointerId: e.pointerId,
+          startLocation: state.pieces[piece.id],
+          offsetX: e.clientX - (rect.left + rect.width / 2),
+          offsetY: e.clientY - (rect.top + rect.height / 2),
+          hoverSlot: null
+        };
+
+        el.classList.add('dragging');
+        el.style.transition = 'none';
+
+        // 显示对应阵营备战区归位提示框
+        const dockHighlight = document.getElementById(
+          piece.side === 'left' ? 'dock-left-highlight' : 'dock-right-highlight'
+        );
+        dockHighlight.classList.remove('border-amber-400/0', 'border-orange-400/0');
+        dockHighlight.classList.add(piece.side === 'left' ? 'border-amber-400/60' : 'border-orange-400/60');
+      });
+
+      el.addEventListener('pointermove', (e) => {
+        if (!activeDrag || activeDrag.piece.id !== piece.id) return;
+
+        const centerX = e.clientX - activeDrag.offsetX;
+        const centerY = e.clientY - activeDrag.offsetY;
+
+        positionPieceAtCenter(el, centerX, centerY, false);
+        // Drop intent follows the pointer, so grabbing a piece near its edge
+        // still targets the slot directly under the cursor.
+        highlightTargetUnderPoint(e.clientX, e.clientY);
+
+        // 节流同步实时拖拽轨迹给对手（约 25fps），增强联机临场感
+        const now = Date.now();
+        if (state.connected && now - lastDragBroadcastTime > 40) {
+          lastDragBroadcastTime = now;
+          const normX = centerX / window.innerWidth;
+          const normY = centerY / window.innerHeight;
+          sendPeerMessage({
+            type: 'DRAG_MOVE',
+            pieceId: piece.id,
+            normX,
+            normY
+          });
+        }
+      });
+
+      const finishDrag = (e) => {
+        if (!activeDrag || activeDrag.piece.id !== piece.id) return;
+
+        const drag = activeDrag;
+        const centerX = e.clientX - drag.offsetX;
+        const centerY = e.clientY - drag.offsetY;
+
+        el.classList.remove('dragging');
+        clearAllSlotHighlights();
+
+        // 隐藏备战区虚线提示
+        document.getElementById('dock-left-highlight').className = 'absolute inset-1 rounded-3xl border-2 border-dashed border-amber-400/0 pointer-events-none transition-all';
+        document.getElementById('dock-right-highlight').className = 'absolute inset-1 rounded-3xl border-2 border-dashed border-orange-400/0 pointer-events-none transition-all';
+
+        const dropTarget = e.type === 'pointercancel'
+          ? { type: 'cancel' }
+          : detectDropTarget(e.clientX, e.clientY, piece.side);
+
+        if (dropTarget.type === 'slot') {
+          const targetSlot = dropTarget.slot;
+          // 检查该格是否已有其他棋子
+          const occupantId = Object.keys(state.pieces).find(
+            id => id !== piece.id && state.pieces[id] === targetSlot
+          );
+
+          if (occupantId) {
+            // 已有棋子占用，震动并弹回原位
+            el.classList.remove('animate-shake');
+            void el.offsetWidth;
+            el.classList.add('animate-shake');
+            showToast(`${targetSlot} 号格已有棋子，请先移开该棋子`);
+          } else {
+            state.pieces[piece.id] = targetSlot;
+            triggerDropAnim(el);
+          }
+        } else if (dropTarget.type === 'dock') {
+          state.pieces[piece.id] = 'dock';
+          triggerDropAnim(el);
+        } else if (dropTarget.type === 'cancel') {
+          // A browser or OS may cancel a pointer during a drag. Restore its
+          // last committed location instead of treating the cancellation as
+          // a drop at the event's (often zeroed) coordinates.
+          state.pieces[piece.id] = drag.startLocation;
+        }
+
+        activeDrag = null;
+        layoutAllPieces(true);
+
+        // 广播最新棋盘状态给对手
+        if (state.connected) {
+          sendPeerMessage({
+            type: 'SYNC_BOARD',
+            pieces: state.pieces
+          });
+        }
+      };
+
+      el.addEventListener('pointerup', finishDrag);
+      el.addEventListener('pointercancel', finishDrag);
+    }
+
+    function triggerDropAnim(el) {
+      el.classList.remove('animate-drop');
+      void el.offsetWidth;
+      el.classList.add('animate-drop');
+    }
+
+    /**
+     * 拖拽悬浮时高亮对应的九宫格
+     */
+    function highlightTargetUnderPoint(x, y) {
+      clearAllSlotHighlights();
+      const slots = document.querySelectorAll('.octagon-slot-border');
+      slots.forEach(slotEl => {
+        const rect = slotEl.getBoundingClientRect();
+        if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) {
+          slotEl.classList.add('drag-over');
+        }
+      });
+    }
+
+    function clearAllSlotHighlights() {
+      document.querySelectorAll('.octagon-slot-border').forEach(el => {
+        el.classList.remove('drag-over');
+      });
+    }
+
+    /**
+     * 检测松手位置是落在 1~9 格子、己方备战区，还是无效空白区
+     */
+    function detectDropTarget(x, y, side) {
+      const slots = document.querySelectorAll('.octagon-slot-border');
+      for (const slotEl of slots) {
+        const rect = slotEl.getBoundingClientRect();
+        if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) {
+          return { type: 'slot', slot: Number(slotEl.dataset.slot) };
+        }
+      }
+
+      const dockEl = document.getElementById(side === 'left' ? 'dock-left' : 'dock-right');
+      const dockRect = dockEl.getBoundingClientRect();
+      if (x >= dockRect.left && x <= dockRect.right && y >= dockRect.top && y <= dockRect.bottom) {
+        return { type: 'dock' };
+      }
+
+      return { type: 'none' };
+    }
+
+    /**
+     * 根据 state.pieces 将所有棋子精确归位到格子中心或备战区锚点
+     */
+    function layoutAllPieces(animate = true) {
+      INITIAL_PIECES.forEach(piece => {
+        // 如果正在拖拽该枚棋子则跳过
+        if (activeDrag && activeDrag.piece.id === piece.id) return;
+
+        const el = document.getElementById(`piece-${piece.id}`);
+        if (!el) return;
+
+        const loc = state.pieces[piece.id];
+        let targetEl = null;
+
+        if (loc === 'dock') {
+          targetEl = document.querySelector(`.dock-anchor[data-home-for="${piece.id}"]`);
+        } else {
+          targetEl = document.querySelector(`.octagon-slot-border[data-slot="${loc}"]`);
+        }
+
+        if (targetEl) {
+          const rect = targetEl.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          positionPieceAtCenter(el, cx, cy, animate);
+        }
+      });
+    }
+
+    function positionPieceAtCenter(el, cx, cy, animate) {
+      el.style.transition = animate ? 'left 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), top 0.22s cubic-bezier(0.2, 0.8, 0.2, 1)' : 'none';
+      const w = el.offsetWidth || 64;
+      const h = el.offsetHeight || 64;
+      el.style.left = `${cx - w / 2}px`;
+      el.style.top = `${cy - h / 2}px`;
+    }
+
+    /**
+     * 重置棋盘（全员归位并同步）
+     */
+    function requestResetBoard() {
+      INITIAL_PIECES.forEach(p => {
+        state.pieces[p.id] = 'dock';
+      });
+      layoutAllPieces(true);
+      showToast('已重置所有棋子到备战区');
+
+      if (state.connected) {
+        sendPeerMessage({
+          type: 'RESET_BOARD'
+        });
+      }
+    }
+
+    /* =================================================================
+     * PeerJS WebRTC P2P 联机模块
+     * ================================================================= */
+
+    function generateShortRoomId() {
+      const num = Math.floor(1000 + Math.random() * 9000);
+      return `NB-${num}`;
+    }
+
+    function setLobbyLog(msg, isError = false) {
+      const logEl = document.getElementById('lobby-log');
+      logEl.textContent = msg;
+      logEl.className = `mt-3 text-center text-xs min-h-[18px] ${isError ? 'text-red-400 font-bold' : 'text-amber-300'}`;
+    }
+
+    function updateConnectionPill(statusText, colorClass, showCopy = false) {
+      document.getElementById('status-text').textContent = statusText;
+      const dot = document.getElementById('status-dot');
+      dot.className = `w-2 h-2 rounded-full ${colorClass}`;
+      const copyBtn = document.getElementById('quick-copy-btn');
+      if (showCopy) {
+        copyBtn.classList.remove('hidden');
+      } else {
+        copyBtn.classList.add('hidden');
+      }
+    }
+
+    function destroyExistingPeer() {
+      if (state.conn) {
+        try { state.conn.close(); } catch (e) {}
+        state.conn = null;
+      }
+      if (state.peer) {
+        try { state.peer.destroy(); } catch (e) {}
+        state.peer = null;
+      }
+      state.connected = false;
+    }
+
+    /**
+     * 1. 创建房间（房主执左侧黑棋）
+     */
+    function createRoom() {
+      destroyExistingPeer();
+      const roomId = generateShortRoomId();
+      state.mode = 'host';
+      state.roomId = roomId;
+      state.leftPlayer = { ...state.myProfile };
+      state.rightPlayer = { name: '等待对手加入...', avatar: PRESET_AVATARS[1] };
+      syncProfileToUI();
+
+      setLobbyLog('正在连接信令服务器创建房间...');
+      document.getElementById('create-room-btn').disabled = true;
+
+      const peer = new Peer(roomId, { debug: 1 });
+      state.peer = peer;
+
+      peer.on('open', (id) => {
+        document.getElementById('create-room-btn').disabled = false;
+        document.getElementById('host-room-box').classList.remove('hidden');
+        document.getElementById('display-room-id').textContent = id;
+        setLobbyLog(`房间 ${id} 创建成功！请复制房间号发给好友`);
+        updateConnectionPill(`房间号: ${id} (等待对手...)`, 'bg-amber-400 animate-pulse', true);
+      });
+
+      peer.on('connection', (conn) => {
+        // 仅允许 1v1 一位客机连入
+        if (state.connected && state.conn) {
+          conn.close();
+          return;
+        }
+        setupDataConnection(conn);
+      });
+
+      peer.on('error', (err) => {
+        document.getElementById('create-room-btn').disabled = false;
+        console.error('Peer error:', err);
+        setLobbyLog(`连接异常: ${err.type}，请重试`, true);
+      });
+    }
+
+    /**
+     * 2. 加入房间（客机执右侧白棋）
+     */
+    function joinRoom() {
+      const rawInput = document.getElementById('join-room-input').value.trim().toUpperCase();
+      if (!rawInput) {
+        setLobbyLog('请先输入房主的房间号！', true);
+        return;
+      }
+
+      destroyExistingPeer();
+      state.mode = 'guest';
+      state.roomId = rawInput;
+      state.rightPlayer = { ...state.myProfile };
+      syncProfileToUI();
+
+      setLobbyLog(`正在连接房间 ${rawInput}...`);
+      document.getElementById('join-room-btn').disabled = true;
+
+      const peer = new Peer({ debug: 1 });
+      state.peer = peer;
+
+      peer.on('open', () => {
+        const conn = peer.connect(rawInput, { reliable: true });
+        setupDataConnection(conn);
+      });
+
+      peer.on('error', (err) => {
+        document.getElementById('join-room-btn').disabled = false;
+        console.error('Join error:', err);
+        setLobbyLog(`无法连接到房间 ${rawInput} (${err.type})，请核对房号`, true);
+      });
+    }
+
+    /**
+     * 绑定双方 DataConnection 事件与握手协议
+     */
+    function setupDataConnection(conn) {
+      state.conn = conn;
+
+      conn.on('open', () => {
+        state.connected = true;
+        document.getElementById('join-room-btn').disabled = false;
+
+        // 握手：发送自己的资料与当前棋盘（房主权威）
+        sendPeerMessage({
+          type: 'HANDSHAKE',
+          side: state.mode === 'host' ? 'left' : 'right',
+          profile: state.myProfile,
+          pieces: state.mode === 'host' ? state.pieces : null
+        });
+
+        setLobbyLog('联机成功！已进入对局战场');
+        updateConnectionPill(`已联机 · 房间 ${state.roomId}`, 'bg-emerald-400', true);
+        showToast('好友联机成功！可以开始拖拽布阵了');
+        closeLobbyModal();
+      });
+
+      conn.on('data', (data) => {
+        handlePeerMessage(data);
+      });
+
+      conn.on('close', () => {
+        state.connected = false;
+        updateConnectionPill('对方已断开连接', 'bg-red-500', false);
+        showToast('对方已断开连接');
+      });
+    }
+
+    function sendPeerMessage(payload) {
+      if (state.conn && state.conn.open) {
+        state.conn.send(payload);
+      }
+    }
+
+    /**
+     * 处理收到的对手消息
+     */
+    function handlePeerMessage(data) {
+      if (!data || !data.type) return;
+
+      switch (data.type) {
+        case 'HANDSHAKE':
+          if (data.side === 'left') {
+            state.leftPlayer = data.profile;
+            if (data.pieces) {
+              state.pieces = { ...data.pieces };
+              layoutAllPieces(true);
+            }
+          } else {
+            state.rightPlayer = data.profile;
+          }
+          syncProfileToUI();
+          break;
+
+        case 'PROFILE_UPDATE':
+          if (data.side === 'left') {
+            state.leftPlayer = data.profile;
+          } else {
+            state.rightPlayer = data.profile;
+          }
+          syncProfileToUI();
+          showToast('对手更新了头像或昵称');
+          break;
+
+        case 'DRAG_MOVE': {
+          const el = document.getElementById(`piece-${data.pieceId}`);
+          if (el) {
+            el.style.zIndex = '50';
+            positionPieceAtCenter(
+              el,
+              data.normX * window.innerWidth,
+              data.normY * window.innerHeight,
+              false
+            );
+          }
+          break;
+        }
+
+        case 'SYNC_BOARD':
+          state.pieces = { ...data.pieces };
+          INITIAL_PIECES.forEach(p => {
+            const el = document.getElementById(`piece-${p.id}`);
+            if (el) el.style.zIndex = '20';
+          });
+          layoutAllPieces(true);
+          break;
+
+        case 'RESET_BOARD':
+          INITIAL_PIECES.forEach(p => {
+            state.pieces[p.id] = 'dock';
+          });
+          layoutAllPieces(true);
+          showToast('对手重置了棋盘');
+          break;
+      }
+    }
+
+    /**
+     * 3. 本地单人沙盒试玩模式
+     */
+    function startLocalSandbox() {
+      destroyExistingPeer();
+      state.mode = 'sandbox';
+      state.leftPlayer = { ...state.myProfile };
+      if (!state.rightPlayer.name || state.rightPlayer.name === '等待对手加入...') {
+        state.rightPlayer = { name: '狗子', avatar: PRESET_AVATARS[1] };
+      }
+      syncProfileToUI();
+      updateConnectionPill('本地沙盒模式 · 双方均可自由拖动', 'bg-sky-400', false);
+      closeLobbyModal();
+      showToast('已进入本地沙盒试玩模式');
+    }
+
+    /* =================================================================
+     * 辅助 UI 函数：弹窗开关、剪贴板复制、Toast 提示
+     * ================================================================= */
+    function openLobbyModal() {
+      document.getElementById('lobby-modal').classList.remove('hidden');
+    }
+
+    function closeLobbyModal() {
+      document.getElementById('lobby-modal').classList.add('hidden');
+    }
+
+    function copyRoomCode() {
+      if (!state.roomId) return;
+      const tempInput = document.createElement('input');
+      tempInput.value = state.roomId;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast(`已复制房间号：${state.roomId}`);
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'bg-stone-900/95 border border-amber-400/60 text-amber-100 text-xs sm:text-sm px-4 py-2 rounded-full shadow-xl transition-opacity duration-300';
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 2200);
+    }
+  </script>
+</body>
+</html>

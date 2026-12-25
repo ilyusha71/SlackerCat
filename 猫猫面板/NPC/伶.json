@@ -1,0 +1,51 @@
+{
+  "player": "伶",
+  "info": {
+    "name": "伶",
+    "image": "伶.png",
+    "Birthday 降生日": "2025/01/03",
+    "Bells 猫铃": "1,800",
+    "Peanuts 花生米": ""
+  },
+  "categories": {
+    "Item 物品": {
+      "Bag 背包": [],
+      "Book 书籍": [],
+      "Carrier 载具": [],
+      "Equipment 设备": [],
+      "Food 食物": [],
+      "Instrument 乐器": [],
+      "Kitchenware 厨具": [],
+      "Material 材料": [],
+      "Mission Items 任务道具": [],
+      "Pet 宠物": [],
+      "Potion 药水": [],
+      "Souvenir 纪念品": [],
+      "Suit 服饰": [],
+      "Supply 补给": [],
+      "Tasting 品鉴": [],
+      "Tool 工具": [],
+      "Toy 玩具": [],
+      "Weapon 冷兵器": []
+    },
+    "Skill 技能": {
+      "Adventure 探险": [],
+      "Firearm Proficiency 枪炮熟练": [],
+      "Knowledge 知识": [],
+      "Kung Fu 功夫武学": [],
+      "Life 生活": [],
+      "Magic 魔术": [],
+      "Nature Affinity 自然亲和力": [],
+      "Proficiency 熟练": [],
+      "Spell 法术": [],
+      "Talent 天赋": [
+        "1|幸运"
+      ]
+    },
+    "Other 其他": {
+      "NPC 非玩家角色": [],
+      "Prestige 声望": [],
+      "Record 战绩": []
+    }
+  }
+}

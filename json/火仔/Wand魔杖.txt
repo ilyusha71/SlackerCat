@@ -1,0 +1,2 @@
+5|花刻木杖<color=cyan>(主)</color>|木元素
+4|岚之权杖<color=cyan>(副)</color>|风元素

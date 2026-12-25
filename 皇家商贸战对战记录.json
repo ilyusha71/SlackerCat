@@ -1,0 +1,1559 @@
+{
+  "schemaVersion": 1,
+  "game": "皇家商贸战",
+  "source": "皇家商贸战文字对战记录",
+  "description": "皇家商贸战逐场记录。每场包含逐小局角色与赢家，以及按率先赢下两小局决定的最终胜者。",
+  "matches": [
+    {
+      "round": 1,
+      "date": "2024-10-11",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "天虎",
+          "merchants": [
+            "火仔",
+            "夏齐"
+          ],
+          "winner": "火仔"
+        },
+        {
+          "smallRound": 2,
+          "minister": "天虎",
+          "merchants": [
+            "火仔",
+            "夏齐"
+          ],
+          "winner": "天虎"
+        },
+        {
+          "smallRound": 3,
+          "minister": "天虎",
+          "merchants": [
+            "芙芙",
+            "夏齐"
+          ],
+          "winner": "天虎"
+        }
+      ],
+      "finalWinner": "天虎"
+    },
+    {
+      "round": 2,
+      "date": "2024-10-11",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "天虎",
+          "merchants": [
+            "狗子",
+            "夏齐"
+          ],
+          "winner": "夏齐"
+        },
+        {
+          "smallRound": 2,
+          "minister": "天虎",
+          "merchants": [
+            "狗子",
+            "夏齐"
+          ],
+          "winner": "天虎"
+        },
+        {
+          "smallRound": 3,
+          "minister": "天虎",
+          "merchants": [
+            "狗子",
+            "夏齐"
+          ],
+          "winner": "天虎"
+        }
+      ],
+      "finalWinner": "天虎"
+    },
+    {
+      "round": 3,
+      "date": "2024-10-11",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "狗子",
+          "merchants": [
+            "清风",
+            "夏齐"
+          ],
+          "winner": "狗子"
+        },
+        {
+          "smallRound": 2,
+          "minister": "狗子",
+          "merchants": [
+            "清风",
+            "夏齐"
+          ],
+          "winner": "清风"
+        },
+        {
+          "smallRound": 3,
+          "minister": "狗子",
+          "merchants": [
+            "清风",
+            "夏齐"
+          ],
+          "winner": "狗子"
+        }
+      ],
+      "finalWinner": "狗子"
+    },
+    {
+      "round": 4,
+      "date": "2024-10-12",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "天虎",
+          "merchants": [
+            "夏齐",
+            "狗子"
+          ],
+          "winner": "夏齐"
+        },
+        {
+          "smallRound": 2,
+          "minister": "天虎",
+          "merchants": [
+            "夏齐",
+            "狗子"
+          ],
+          "winner": "天虎"
+        },
+        {
+          "smallRound": 3,
+          "minister": "天虎",
+          "merchants": [
+            "夏齐",
+            "狗子"
+          ],
+          "winner": "狗子"
+        },
+        {
+          "smallRound": 4,
+          "minister": "天虎",
+          "merchants": [
+            "夏齐",
+            "狗子"
+          ],
+          "winner": "狗子"
+        }
+      ],
+      "finalWinner": "狗子"
+    },
+    {
+      "round": 5,
+      "date": "2024-10-12",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "夏齐",
+          "merchants": [
+            "天虎",
+            "狗子"
+          ],
+          "winner": "夏齐"
+        },
+        {
+          "smallRound": 2,
+          "minister": "夏齐",
+          "merchants": [
+            "棺材板",
+            "狗子"
+          ],
+          "winner": "夏齐"
+        }
+      ],
+      "finalWinner": "夏齐"
+    },
+    {
+      "round": 6,
+      "date": "2024-10-13",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "天",
+          "merchants": [
+            "南泽",
+            "夏齐"
+          ],
+          "winner": "夏齐"
+        },
+        {
+          "smallRound": 2,
+          "minister": "天",
+          "merchants": [
+            "南泽",
+            "夏齐"
+          ],
+          "winner": "夏齐"
+        }
+      ],
+      "finalWinner": "夏齐"
+    },
+    {
+      "round": 7,
+      "date": "2024-10-13",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "天",
+          "merchants": [
+            "南泽",
+            "狗子"
+          ],
+          "winner": "南泽"
+        },
+        {
+          "smallRound": 2,
+          "minister": "天",
+          "merchants": [
+            "南泽",
+            "狗子"
+          ],
+          "winner": "狗子"
+        },
+        {
+          "smallRound": 3,
+          "minister": "天",
+          "merchants": [
+            "南泽",
+            "狗子"
+          ],
+          "winner": "狗子"
+        }
+      ],
+      "finalWinner": "狗子"
+    },
+    {
+      "round": 8,
+      "date": "2024-10-13",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "南泽",
+          "merchants": [
+            "天",
+            "天虎"
+          ],
+          "winner": "天"
+        },
+        {
+          "smallRound": 2,
+          "minister": "南泽",
+          "merchants": [
+            "天",
+            "天虎"
+          ],
+          "winner": "天虎"
+        },
+        {
+          "smallRound": 3,
+          "minister": "南泽",
+          "merchants": [
+            "天",
+            "天虎"
+          ],
+          "winner": "天虎"
+        }
+      ],
+      "finalWinner": "天虎"
+    },
+    {
+      "round": 9,
+      "date": "2024-10-19",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "招财猫",
+          "merchants": [
+            "南泽",
+            "狗子"
+          ],
+          "winner": "南泽"
+        },
+        {
+          "smallRound": 2,
+          "minister": "招财猫",
+          "merchants": [
+            "南泽",
+            "狗子"
+          ],
+          "winner": "招财猫"
+        },
+        {
+          "smallRound": 3,
+          "minister": "招财猫",
+          "merchants": [
+            "南泽",
+            "狗子"
+          ],
+          "winner": "招财猫"
+        }
+      ],
+      "finalWinner": "招财猫"
+    },
+    {
+      "round": 10,
+      "date": "2024-10-19",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "芙芙",
+          "merchants": [
+            "天虎",
+            "夏齐"
+          ],
+          "winner": "芙芙"
+        },
+        {
+          "smallRound": 2,
+          "minister": "芙芙",
+          "merchants": [
+            "天虎",
+            "夏齐"
+          ],
+          "winner": "夏齐"
+        },
+        {
+          "smallRound": 3,
+          "minister": "芙芙",
+          "merchants": [
+            "天虎",
+            "夏齐"
+          ],
+          "winner": "芙芙"
+        }
+      ],
+      "finalWinner": "芙芙"
+    },
+    {
+      "round": 11,
+      "date": "2024-10-20",
+      "event": "皇城贩酒权商贸会",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": null,
+          "merchants": [
+            "芙芙",
+            "狗子",
+            "夏齐"
+          ],
+          "winner": "狗子"
+        },
+        {
+          "smallRound": 2,
+          "minister": null,
+          "merchants": [
+            "芙芙",
+            "狗子",
+            "夏齐"
+          ],
+          "winner": "夏齐"
+        },
+        {
+          "smallRound": 3,
+          "minister": null,
+          "merchants": [
+            "芙芙",
+            "狗子",
+            "夏齐"
+          ],
+          "winner": "夏齐"
+        }
+      ],
+      "finalWinner": "夏齐",
+      "note": "特殊局：三名玩家均为奸商，没有财政大臣。"
+    },
+    {
+      "round": 12,
+      "date": "2024-10-24",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "封玉",
+          "merchants": [
+            "齐黑瞎",
+            "夏齐"
+          ],
+          "winner": "夏齐"
+        },
+        {
+          "smallRound": 2,
+          "minister": "封玉",
+          "merchants": [
+            "齐黑瞎",
+            "夏齐"
+          ],
+          "winner": "齐黑瞎"
+        },
+        {
+          "smallRound": 3,
+          "minister": "封玉",
+          "merchants": [
+            "齐黑瞎",
+            "夏齐"
+          ],
+          "winner": "封玉"
+        },
+        {
+          "smallRound": 4,
+          "minister": "封玉",
+          "merchants": [
+            "齐黑瞎",
+            "夏齐"
+          ],
+          "winner": "夏齐"
+        }
+      ],
+      "finalWinner": "夏齐"
+    },
+    {
+      "round": 13,
+      "date": "2024-10-30",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "夏齐",
+          "merchants": [
+            "齐黑瞎",
+            "芙芙"
+          ],
+          "winner": "齐黑瞎"
+        },
+        {
+          "smallRound": 2,
+          "minister": "夏齐",
+          "merchants": [
+            "齐黑瞎",
+            "芙芙"
+          ],
+          "winner": "芙芙"
+        },
+        {
+          "smallRound": 3,
+          "minister": "夏齐",
+          "merchants": [
+            "齐黑瞎",
+            "芙芙"
+          ],
+          "winner": "齐黑瞎"
+        }
+      ],
+      "finalWinner": "齐黑瞎"
+    },
+    {
+      "round": 14,
+      "date": "2024-10-30",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "天虎",
+          "merchants": [
+            "齐黑瞎",
+            "夏齐"
+          ],
+          "winner": "齐黑瞎"
+        },
+        {
+          "smallRound": 2,
+          "minister": "天虎",
+          "merchants": [
+            "齐黑瞎",
+            "夏齐"
+          ],
+          "winner": "齐黑瞎"
+        }
+      ],
+      "finalWinner": "齐黑瞎"
+    },
+    {
+      "round": 15,
+      "date": "2024-10-30",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "天虎",
+          "merchants": [
+            "齐黑瞎",
+            "夏齐"
+          ],
+          "winner": "夏齐"
+        },
+        {
+          "smallRound": 2,
+          "minister": "天虎",
+          "merchants": [
+            "齐黑瞎",
+            "夏齐"
+          ],
+          "winner": "夏齐"
+        }
+      ],
+      "finalWinner": "夏齐"
+    },
+    {
+      "round": 16,
+      "date": "2024-10-30",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "齐黑瞎",
+          "merchants": [
+            "天虎",
+            "夏齐"
+          ],
+          "winner": "夏齐"
+        },
+        {
+          "smallRound": 2,
+          "minister": "齐黑瞎",
+          "merchants": [
+            "天虎",
+            "夏齐"
+          ],
+          "winner": "夏齐"
+        }
+      ],
+      "finalWinner": "夏齐"
+    },
+    {
+      "round": 17,
+      "date": "2024-10-31",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "芙芙",
+          "merchants": [
+            "齐黑瞎",
+            "夏齐"
+          ],
+          "winner": "夏齐"
+        },
+        {
+          "smallRound": 2,
+          "minister": "芙芙",
+          "merchants": [
+            "齐黑瞎",
+            "夏齐"
+          ],
+          "winner": "夏齐"
+        }
+      ],
+      "finalWinner": "夏齐"
+    },
+    {
+      "round": 18,
+      "date": "2024-10-31",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "芙芙",
+          "merchants": [
+            "齐黑瞎",
+            "夏齐"
+          ],
+          "winner": "夏齐"
+        },
+        {
+          "smallRound": 2,
+          "minister": "芙芙",
+          "merchants": [
+            "齐黑瞎",
+            "夏齐"
+          ],
+          "winner": "芙芙"
+        },
+        {
+          "smallRound": 3,
+          "minister": "芙芙",
+          "merchants": [
+            "齐黑瞎",
+            "夏齐"
+          ],
+          "winner": "夏齐"
+        }
+      ],
+      "finalWinner": "夏齐"
+    },
+    {
+      "round": 19,
+      "date": "2024-12-24",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "牢活",
+          "merchants": [
+            "火仔",
+            "棺材板"
+          ],
+          "winner": "火仔"
+        },
+        {
+          "smallRound": 2,
+          "minister": "牢活",
+          "merchants": [
+            "火仔",
+            "棺材板"
+          ],
+          "winner": "牢活"
+        },
+        {
+          "smallRound": 3,
+          "minister": "牢活",
+          "merchants": [
+            "火仔",
+            "棺材板"
+          ],
+          "winner": "火仔"
+        }
+      ],
+      "finalWinner": "李火旺"
+    },
+    {
+      "round": 20,
+      "date": "2024-12-24",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "芙芙",
+          "merchants": [
+            "夏齐",
+            "风光"
+          ],
+          "winner": "芙芙"
+        },
+        {
+          "smallRound": 2,
+          "minister": "芙芙",
+          "merchants": [
+            "夏齐",
+            "风光"
+          ],
+          "winner": "夏齐"
+        },
+        {
+          "smallRound": 3,
+          "minister": "芙芙",
+          "merchants": [
+            "夏齐",
+            "风光"
+          ],
+          "winner": "风光"
+        },
+        {
+          "smallRound": 4,
+          "minister": "芙芙",
+          "merchants": [
+            "夏齐",
+            "风光"
+          ],
+          "winner": "芙芙"
+        }
+      ],
+      "finalWinner": "芙芙"
+    },
+    {
+      "round": 21,
+      "date": "2024-12-24",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "芙芙",
+          "merchants": [
+            "夏齐",
+            "牢活"
+          ],
+          "winner": "夏齐"
+        },
+        {
+          "smallRound": 2,
+          "minister": "芙芙",
+          "merchants": [
+            "夏齐",
+            "牢活"
+          ],
+          "winner": "牢活"
+        },
+        {
+          "smallRound": 3,
+          "minister": "芙芙",
+          "merchants": [
+            "夏齐",
+            "牢活"
+          ],
+          "winner": "芙芙"
+        },
+        {
+          "smallRound": 4,
+          "minister": "芙芙",
+          "merchants": [
+            "夏齐",
+            "牢活"
+          ],
+          "winner": "芙芙"
+        }
+      ],
+      "finalWinner": "芙芙"
+    },
+    {
+      "round": 22,
+      "date": "2024-12-25",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "芙芙",
+          "merchants": [
+            "火仔",
+            "风光"
+          ],
+          "winner": "火仔"
+        },
+        {
+          "smallRound": 2,
+          "minister": "芙芙",
+          "merchants": [
+            "火仔",
+            "风光"
+          ],
+          "winner": "火仔"
+        }
+      ],
+      "finalWinner": "李火旺"
+    },
+    {
+      "round": 23,
+      "date": "2024-12-25",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "芙芙",
+          "merchants": [
+            "火仔",
+            "夏齐"
+          ],
+          "winner": "芙芙"
+        },
+        {
+          "smallRound": 2,
+          "minister": "芙芙",
+          "merchants": [
+            "火仔",
+            "夏齐"
+          ],
+          "winner": "火仔"
+        },
+        {
+          "smallRound": 3,
+          "minister": "芙芙",
+          "merchants": [
+            "火仔",
+            "夏齐"
+          ],
+          "winner": "芙芙"
+        }
+      ],
+      "finalWinner": "芙芙"
+    },
+    {
+      "round": 24,
+      "date": "2024-12-25",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "风光",
+          "merchants": [
+            "火仔",
+            "夏齐"
+          ],
+          "winner": "夏齐"
+        },
+        {
+          "smallRound": 2,
+          "minister": "风光",
+          "merchants": [
+            "火仔",
+            "夏齐"
+          ],
+          "winner": "夏齐"
+        }
+      ],
+      "finalWinner": "夏齐"
+    },
+    {
+      "round": 25,
+      "date": "2024-12-25",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "芙芙",
+          "merchants": [
+            "风光",
+            "夏齐"
+          ],
+          "winner": "芙芙"
+        },
+        {
+          "smallRound": 2,
+          "minister": "芙芙",
+          "merchants": [
+            "风光",
+            "夏齐"
+          ],
+          "winner": "夏齐"
+        },
+        {
+          "smallRound": 3,
+          "minister": "芙芙",
+          "merchants": [
+            "风光",
+            "夏齐"
+          ],
+          "winner": "芙芙"
+        }
+      ],
+      "finalWinner": "芙芙"
+    },
+    {
+      "round": 26,
+      "date": "2024-12-25",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "芙芙",
+          "merchants": [
+            "风光",
+            "夏齐"
+          ],
+          "winner": "芙芙"
+        },
+        {
+          "smallRound": 2,
+          "minister": "芙芙",
+          "merchants": [
+            "风光",
+            "夏齐"
+          ],
+          "winner": "夏齐"
+        },
+        {
+          "smallRound": 3,
+          "minister": "芙芙",
+          "merchants": [
+            "风光",
+            "夏齐"
+          ],
+          "winner": "芙芙"
+        }
+      ],
+      "finalWinner": "芙芙"
+    },
+    {
+      "round": 27,
+      "date": "2024-12-25",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "芙芙",
+          "merchants": [
+            "夏齐",
+            "风光"
+          ],
+          "winner": "夏齐"
+        },
+        {
+          "smallRound": 2,
+          "minister": "芙芙",
+          "merchants": [
+            "夏齐",
+            "火仔"
+          ],
+          "winner": "芙芙"
+        },
+        {
+          "smallRound": 3,
+          "minister": "芙芙",
+          "merchants": [
+            "夏齐",
+            "火仔"
+          ],
+          "winner": "芙芙"
+        }
+      ],
+      "finalWinner": "芙芙"
+    },
+    {
+      "round": 28,
+      "date": "2024-12-25",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "火仔",
+          "merchants": [
+            "夏齐",
+            "芙芙"
+          ],
+          "winner": "芙芙"
+        },
+        {
+          "smallRound": 2,
+          "minister": "火仔",
+          "merchants": [
+            "夏齐",
+            "芙芙"
+          ],
+          "winner": "芙芙"
+        }
+      ],
+      "finalWinner": "芙芙"
+    },
+    {
+      "round": 29,
+      "date": "2024-12-26",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "火仔",
+          "merchants": [
+            "芙芙",
+            "夏齐"
+          ],
+          "winner": "芙芙"
+        },
+        {
+          "smallRound": 2,
+          "minister": "火仔",
+          "merchants": [
+            "芙芙",
+            "夏齐"
+          ],
+          "winner": "夏齐"
+        },
+        {
+          "smallRound": 3,
+          "minister": "火仔",
+          "merchants": [
+            "芙芙",
+            "夏齐"
+          ],
+          "winner": "夏齐"
+        }
+      ],
+      "finalWinner": "夏齐"
+    },
+    {
+      "round": 30,
+      "date": "2024-12-26",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "芙芙",
+          "merchants": [
+            "火仔",
+            "夏齐"
+          ],
+          "winner": "火仔"
+        },
+        {
+          "smallRound": 2,
+          "minister": "芙芙",
+          "merchants": [
+            "火仔",
+            "夏齐"
+          ],
+          "winner": "芙芙"
+        },
+        {
+          "smallRound": 3,
+          "minister": "芙芙",
+          "merchants": [
+            "火仔",
+            "夏齐"
+          ],
+          "winner": "芙芙"
+        }
+      ],
+      "finalWinner": "芙芙"
+    },
+    {
+      "round": 31,
+      "date": "2024-12-26",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "芙芙",
+          "merchants": [
+            "火仔",
+            "夏齐"
+          ],
+          "winner": "夏齐"
+        },
+        {
+          "smallRound": 2,
+          "minister": "芙芙",
+          "merchants": [
+            "火仔",
+            "夏齐"
+          ],
+          "winner": "火仔"
+        },
+        {
+          "smallRound": 3,
+          "minister": "芙芙",
+          "merchants": [
+            "火仔",
+            "夏齐"
+          ],
+          "winner": "芙芙"
+        },
+        {
+          "smallRound": 4,
+          "minister": "芙芙",
+          "merchants": [
+            "火仔",
+            "夏齐"
+          ],
+          "winner": "夏齐"
+        }
+      ],
+      "finalWinner": "夏齐"
+    },
+    {
+      "round": 32,
+      "date": "2024-12-26",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "芙芙",
+          "merchants": [
+            "夏齐",
+            "火仔"
+          ],
+          "winner": "火仔"
+        },
+        {
+          "smallRound": 2,
+          "minister": "芙芙",
+          "merchants": [
+            "夏齐",
+            "火仔"
+          ],
+          "winner": "火仔"
+        }
+      ],
+      "finalWinner": "李火旺"
+    },
+    {
+      "round": 33,
+      "date": "2024-12-26",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "芙芙",
+          "merchants": [
+            "夏齐",
+            "火仔"
+          ],
+          "winner": "芙芙"
+        },
+        {
+          "smallRound": 2,
+          "minister": "芙芙",
+          "merchants": [
+            "夏齐",
+            "火仔"
+          ],
+          "winner": "火仔"
+        },
+        {
+          "smallRound": 3,
+          "minister": "芙芙",
+          "merchants": [
+            "夏齐",
+            "火仔"
+          ],
+          "winner": "夏齐"
+        },
+        {
+          "smallRound": 4,
+          "minister": "芙芙",
+          "merchants": [
+            "夏齐",
+            "火仔"
+          ],
+          "winner": "夏齐"
+        }
+      ],
+      "finalWinner": "夏齐"
+    },
+    {
+      "round": 34,
+      "date": "2024-12-27",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "芙芙",
+          "merchants": [
+            "火仔",
+            "风光"
+          ],
+          "winner": "火仔"
+        },
+        {
+          "smallRound": 2,
+          "minister": "芙芙",
+          "merchants": [
+            "火仔",
+            "风光"
+          ],
+          "winner": "芙芙"
+        },
+        {
+          "smallRound": 3,
+          "minister": "芙芙",
+          "merchants": [
+            "火仔",
+            "风光"
+          ],
+          "winner": "芙芙"
+        }
+      ],
+      "finalWinner": "芙芙"
+    },
+    {
+      "round": 35,
+      "date": "2024-12-28",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "芙芙",
+          "merchants": [
+            "风光",
+            "南泽"
+          ],
+          "winner": "风光"
+        },
+        {
+          "smallRound": 2,
+          "minister": "芙芙",
+          "merchants": [
+            "风光",
+            "南泽"
+          ],
+          "winner": "芙芙"
+        },
+        {
+          "smallRound": 3,
+          "minister": "芙芙",
+          "merchants": [
+            "风光",
+            "南泽"
+          ],
+          "winner": "南泽"
+        },
+        {
+          "smallRound": 4,
+          "minister": "芙芙",
+          "merchants": [
+            "风光",
+            "南泽"
+          ],
+          "winner": "风光"
+        }
+      ],
+      "finalWinner": "风光"
+    },
+    {
+      "round": 36,
+      "date": "2024-12-28",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "芙芙",
+          "merchants": [
+            "夏齐",
+            "南泽"
+          ],
+          "winner": "夏齐"
+        },
+        {
+          "smallRound": 2,
+          "minister": "芙芙",
+          "merchants": [
+            "夏齐",
+            "南泽"
+          ],
+          "winner": "南泽"
+        },
+        {
+          "smallRound": 3,
+          "minister": "芙芙",
+          "merchants": [
+            "夏齐",
+            "南泽"
+          ],
+          "winner": "夏齐"
+        }
+      ],
+      "finalWinner": "夏齐"
+    },
+    {
+      "round": 37,
+      "date": "2024-12-28",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "南泽",
+          "merchants": [
+            "夏齐",
+            "芙芙"
+          ],
+          "winner": "夏齐"
+        },
+        {
+          "smallRound": 2,
+          "minister": "南泽",
+          "merchants": [
+            "夏齐",
+            "芙芙"
+          ],
+          "winner": "夏齐"
+        }
+      ],
+      "finalWinner": "夏齐"
+    },
+    {
+      "round": 38,
+      "date": "2024-12-28",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "芙芙",
+          "merchants": [
+            "夏齐",
+            "风光"
+          ],
+          "winner": "风光"
+        },
+        {
+          "smallRound": 2,
+          "minister": "芙芙",
+          "merchants": [
+            "夏齐",
+            "风光"
+          ],
+          "winner": "夏齐"
+        },
+        {
+          "smallRound": 3,
+          "minister": "芙芙",
+          "merchants": [
+            "夏齐",
+            "招财猫"
+          ],
+          "winner": "夏齐"
+        }
+      ],
+      "finalWinner": "夏齐"
+    },
+    {
+      "round": 39,
+      "date": "2024-12-28",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "招财猫",
+          "merchants": [
+            "夏齐",
+            "芙芙"
+          ],
+          "winner": "夏齐"
+        },
+        {
+          "smallRound": 2,
+          "minister": "招财猫",
+          "merchants": [
+            "夏齐",
+            "芙芙"
+          ],
+          "winner": "招财猫"
+        },
+        {
+          "smallRound": 3,
+          "minister": "招财猫",
+          "merchants": [
+            "夏齐",
+            "芙芙"
+          ],
+          "winner": "芙芙"
+        },
+        {
+          "smallRound": 4,
+          "minister": "招财猫",
+          "merchants": [
+            "夏齐",
+            "芙芙"
+          ],
+          "winner": "芙芙"
+        }
+      ],
+      "finalWinner": "芙芙"
+    },
+    {
+      "round": 40,
+      "date": "2024-12-29",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "南泽",
+          "merchants": [
+            "夏齐",
+            "牢活"
+          ],
+          "winner": "南泽"
+        },
+        {
+          "smallRound": 2,
+          "minister": "南泽",
+          "merchants": [
+            "夏齐",
+            "牢活"
+          ],
+          "winner": "南泽"
+        }
+      ],
+      "finalWinner": "南泽"
+    },
+    {
+      "round": 41,
+      "date": "2024-12-29",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "芙芙",
+          "merchants": [
+            "夏齐",
+            "南泽"
+          ],
+          "winner": "南泽"
+        },
+        {
+          "smallRound": 2,
+          "minister": "芙芙",
+          "merchants": [
+            "夏齐",
+            "南泽"
+          ],
+          "winner": "夏齐"
+        },
+        {
+          "smallRound": 3,
+          "minister": "芙芙",
+          "merchants": [
+            "夏齐",
+            "南泽"
+          ],
+          "winner": "芙芙"
+        },
+        {
+          "smallRound": 4,
+          "minister": "芙芙",
+          "merchants": [
+            "夏齐",
+            "南泽"
+          ],
+          "winner": "芙芙"
+        }
+      ],
+      "finalWinner": "芙芙"
+    },
+    {
+      "round": 42,
+      "date": "2024-12-29",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "牢活",
+          "merchants": [
+            "夏齐",
+            "芙芙"
+          ],
+          "winner": "牢活"
+        },
+        {
+          "smallRound": 2,
+          "minister": "牢活",
+          "merchants": [
+            "夏齐",
+            "芙芙"
+          ],
+          "winner": "牢活"
+        }
+      ],
+      "finalWinner": "牢活"
+    },
+    {
+      "round": 43,
+      "date": "2024-12-29",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "火仔",
+          "merchants": [
+            "夏齐",
+            "牢活"
+          ],
+          "winner": "夏齐"
+        },
+        {
+          "smallRound": 2,
+          "minister": "火仔",
+          "merchants": [
+            "夏齐",
+            "牢活"
+          ],
+          "winner": "牢活"
+        },
+        {
+          "smallRound": 3,
+          "minister": "火仔",
+          "merchants": [
+            "夏齐",
+            "牢活"
+          ],
+          "winner": "夏齐"
+        }
+      ],
+      "finalWinner": "夏齐"
+    },
+    {
+      "round": 44,
+      "date": "2024-12-29",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "火仔",
+          "merchants": [
+            "夏齐",
+            "牢活"
+          ],
+          "winner": "火仔"
+        },
+        {
+          "smallRound": 2,
+          "minister": "火仔",
+          "merchants": [
+            "夏齐",
+            "牢活"
+          ],
+          "winner": "夏齐"
+        },
+        {
+          "smallRound": 3,
+          "minister": "火仔",
+          "merchants": [
+            "夏齐",
+            "牢活"
+          ],
+          "winner": "牢活"
+        },
+        {
+          "smallRound": 4,
+          "minister": "火仔",
+          "merchants": [
+            "夏齐",
+            "牢活"
+          ],
+          "winner": "夏齐"
+        }
+      ],
+      "finalWinner": "夏齐"
+    },
+    {
+      "round": 45,
+      "date": "2024-12-29",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "芙芙",
+          "merchants": [
+            "夏齐",
+            "牢活"
+          ],
+          "winner": "夏齐"
+        },
+        {
+          "smallRound": 2,
+          "minister": "芙芙",
+          "merchants": [
+            "夏齐",
+            "牢活"
+          ],
+          "winner": "芙芙"
+        },
+        {
+          "smallRound": 3,
+          "minister": "芙芙",
+          "merchants": [
+            "夏齐",
+            "牢活"
+          ],
+          "winner": "夏齐"
+        }
+      ],
+      "finalWinner": "夏齐"
+    },
+    {
+      "round": 46,
+      "date": "2024-12-30",
+      "smallGames": [
+        {
+          "smallRound": 1,
+          "minister": "芙芙",
+          "merchants": [
+            "火仔",
+            "牢活"
+          ],
+          "winner": "芙芙"
+        },
+        {
+          "smallRound": 2,
+          "minister": "芙芙",
+          "merchants": [
+            "火仔",
+            "牢活"
+          ],
+          "winner": "芙芙"
+        }
+      ],
+      "finalWinner": "芙芙"
+    }
+  ],
+  "gameRules": {
+    "playerCountPerMatch": 3,
+    "roles": {
+      "fiscalMinister": 1,
+      "merchantsUsually": 2,
+      "specialCases": "通常一名财政大臣、两名奸商；特殊局可无财政大臣、由三名玩家均担任奸商。"
+    },
+    "matchWinner": "一场游戏包含若干小局；玩家率先赢下两小局即成为该场胜者，比赛随即结束。",
+    "counting": {
+      "auctionCountUnit": "小局；玩家参加一个小局计一次竞价参与。",
+      "exclusiveCountUnit": "小局；每个小局产生一次独占，由该小局赢家获得。"
+    },
+    "formulas": {
+      "points": "竞价次数 + 独占次数 × 2",
+      "exclusiveRate": "独占次数 / 竞价次数"
+    }
+  },
+  "releaseDate": "2024-10-11"
+}

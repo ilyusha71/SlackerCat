@@ -1,0 +1,333 @@
+{
+  "schemaVersion": 1,
+  "game": "猫猫破坏者",
+  "source": "猫猫破坏者.csv",
+  "releaseDate": "2024-08-23",
+  "description": "逐场胜负记录；日期均为 2024 年。",
+  "matches": [
+    {
+      "round": 1,
+      "date": "2024-08-23",
+      "winner": "本木",
+      "loser": "模拟器"
+    },
+    {
+      "round": 2,
+      "date": "2024-08-23",
+      "winner": "模拟器",
+      "loser": "本木"
+    },
+    {
+      "round": 3,
+      "date": "2024-09-05",
+      "winner": "模拟器",
+      "loser": "桐生战兔"
+    },
+    {
+      "round": 4,
+      "date": "2024-09-06",
+      "winner": "模拟器",
+      "loser": "芙芙"
+    },
+    {
+      "round": 5,
+      "date": "2024-09-07",
+      "winner": "芙芙",
+      "loser": "本木"
+    },
+    {
+      "round": 6,
+      "date": "2024-09-07",
+      "winner": "本木",
+      "loser": "芙芙"
+    },
+    {
+      "round": 7,
+      "date": "2024-09-08",
+      "winner": "招财猫",
+      "loser": "模拟器"
+    },
+    {
+      "round": 8,
+      "date": "2024-09-09",
+      "winner": "模拟器",
+      "loser": "狗子"
+    },
+    {
+      "round": 9,
+      "date": "2024-09-10",
+      "winner": "狗子",
+      "loser": "PUBG"
+    },
+    {
+      "round": 10,
+      "date": "2024-09-10",
+      "winner": "模拟器",
+      "loser": "您"
+    },
+    {
+      "round": 11,
+      "date": "2024-09-12",
+      "winner": "模拟器",
+      "loser": "云义"
+    },
+    {
+      "round": 12,
+      "date": "2024-09-14",
+      "winner": "狗子",
+      "loser": "模拟器"
+    },
+    {
+      "round": 13,
+      "date": "2024-09-15",
+      "winner": "狗子",
+      "loser": "模拟器"
+    },
+    {
+      "round": 14,
+      "date": "2024-09-15",
+      "winner": "狗子",
+      "loser": "本木"
+    },
+    {
+      "round": 15,
+      "date": "2024-09-15",
+      "winner": "狗子",
+      "loser": "招财猫"
+    },
+    {
+      "round": 16,
+      "date": "2024-09-15",
+      "winner": "狗子",
+      "loser": "招财猫"
+    },
+    {
+      "round": 17,
+      "date": "2024-09-15",
+      "winner": "模拟器",
+      "loser": "美食家"
+    },
+    {
+      "round": 18,
+      "date": "2024-09-15",
+      "winner": "美食家",
+      "loser": "模拟器"
+    },
+    {
+      "round": 19,
+      "date": "2024-09-16",
+      "winner": "模拟器",
+      "loser": "狗子"
+    },
+    {
+      "round": 20,
+      "date": "2024-09-17",
+      "winner": "本木",
+      "loser": "芙芙"
+    },
+    {
+      "round": 21,
+      "date": "2024-09-17",
+      "winner": "模拟器",
+      "loser": "狗子"
+    },
+    {
+      "round": 22,
+      "date": "2024-09-20",
+      "winner": "模拟器",
+      "loser": "狗子"
+    },
+    {
+      "round": 23,
+      "date": "2024-10-01",
+      "winner": "模拟器",
+      "loser": "狗子"
+    },
+    {
+      "round": 24,
+      "date": "2024-10-01",
+      "winner": "模拟器",
+      "loser": "狗子"
+    },
+    {
+      "round": 25,
+      "date": "2024-10-02",
+      "winner": "模拟器",
+      "loser": "狗子"
+    },
+    {
+      "round": 26,
+      "date": "2024-10-02",
+      "winner": "模拟器",
+      "loser": "招财猫"
+    },
+    {
+      "round": 27,
+      "date": "2024-10-02",
+      "winner": "模拟器",
+      "loser": "本木"
+    },
+    {
+      "round": 28,
+      "date": "2024-10-02",
+      "winner": "模拟器",
+      "loser": "狗子"
+    },
+    {
+      "round": 29,
+      "date": "2024-10-02",
+      "winner": "模拟器",
+      "loser": "招财猫"
+    },
+    {
+      "round": 30,
+      "date": "2024-10-02",
+      "winner": "模拟器",
+      "loser": "本木"
+    },
+    {
+      "round": 31,
+      "date": "2024-10-27",
+      "winner": "模拟器",
+      "loser": "狗子"
+    },
+    {
+      "round": 32,
+      "date": "2024-10-27",
+      "winner": "模拟器",
+      "loser": "芙芙"
+    },
+    {
+      "round": 33,
+      "date": "2024-11-18",
+      "winner": "狗子",
+      "loser": "小铭"
+    },
+    {
+      "round": 34,
+      "date": "2024-11-18",
+      "winner": "芙芙",
+      "loser": "狗子"
+    },
+    {
+      "round": 35,
+      "date": "2024-11-18",
+      "winner": "模拟器",
+      "loser": "狗子"
+    },
+    {
+      "round": 36,
+      "date": "2024-11-18",
+      "winner": "模拟器",
+      "loser": "芙芙"
+    },
+    {
+      "round": 37,
+      "date": "2024-11-23",
+      "winner": "招财猫",
+      "loser": "芙芙"
+    },
+    {
+      "round": 38,
+      "date": "2024-11-23",
+      "winner": "招财猫",
+      "loser": "夏齐"
+    },
+    {
+      "round": 39,
+      "date": "2024-11-23",
+      "winner": "夏齐",
+      "loser": "芙芙"
+    },
+    {
+      "round": 40,
+      "date": "2024-11-23",
+      "winner": "招财猫",
+      "loser": "夏齐"
+    },
+    {
+      "round": 41,
+      "date": "2024-11-23",
+      "winner": "招财猫",
+      "loser": "夏齐"
+    },
+    {
+      "round": 42,
+      "date": "2024-11-24",
+      "winner": "芙芙",
+      "loser": "招财猫"
+    },
+    {
+      "round": 43,
+      "date": "2024-11-24",
+      "winner": "芙芙",
+      "loser": "本木"
+    },
+    {
+      "round": 44,
+      "date": "2024-11-24",
+      "winner": "狗子",
+      "loser": "本木"
+    },
+    {
+      "round": 45,
+      "date": "2024-11-24",
+      "winner": "芙芙",
+      "loser": "夏齐"
+    },
+    {
+      "round": 46,
+      "date": "2024-11-24",
+      "winner": "芙芙",
+      "loser": "狗子"
+    },
+    {
+      "round": 47,
+      "date": "2024-11-24",
+      "winner": "狗子",
+      "loser": "招财猫"
+    },
+    {
+      "round": 48,
+      "date": "2024-11-24",
+      "winner": "本木",
+      "loser": "狗子"
+    },
+    {
+      "round": 49,
+      "date": "2024-11-24",
+      "winner": "狗子",
+      "loser": "本木"
+    },
+    {
+      "round": 50,
+      "date": "2024-11-24",
+      "winner": "本木",
+      "loser": "狗子"
+    },
+    {
+      "round": 51,
+      "date": "2024-11-24",
+      "winner": "本木",
+      "loser": "狗子"
+    },
+    {
+      "round": 52,
+      "date": "2024-12-12",
+      "winner": "狗子",
+      "loser": "芙芙"
+    },
+    {
+      "round": 53,
+      "date": "2024-12-13",
+      "winner": "狗子",
+      "loser": "芙芙"
+    },
+    {
+      "round": 54,
+      "date": "2024-12-13",
+      "winner": "芙芙",
+      "loser": "狗子"
+    }
+  ]
+}

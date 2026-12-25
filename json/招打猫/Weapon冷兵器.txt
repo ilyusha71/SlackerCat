@@ -1,0 +1,3 @@
+7|废猫斩天剑<color=cyan>(主)</color>|2
+1|黑猫铁棍<color=cyan>(副)</color>|1
+7|血滴子<color=cyan>(副)</color>|1

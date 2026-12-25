@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>猫猫大陆 · 世界资料库与锦标赛</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background-color: #0b0d18;
+      color: #e2e8f0;
+      margin: 0;
+      overflow-x: hidden;
+    }
+    /* 自定义滚动条 */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0f1324; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    /* 品质气泡 0~7（v1.1.0 定稿：灰→白→绿→蓝→紫→橙→红→金，含常驻与悬停双层外发光） */
+    .rarity-0, .rarity-1, .rarity-2, .rarity-3, .rarity-4, .rarity-5, .rarity-6, .rarity-7 {
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .rarity-0 { /* 0 级 灰色 */
+      background: rgba(100, 116, 139, 0.28);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      color: #cbd5e1;
+      box-shadow: 0 0 15px rgba(148, 163, 184, 0.20), 0 0 30px rgba(148, 163, 184, 0.13);
+    }
+    .rarity-0:hover {
+      box-shadow: 0 0 21px rgba(148, 163, 184, 0.31), 0 0 42px rgba(148, 163, 184, 0.20);
+    }
+    .rarity-1 { /* 1 级 白色 */
+      background: rgba(226, 232, 240, 0.18);
+      border: 1px solid rgba(241, 245, 249, 0.82);
+      color: #ffffff;
+      box-shadow: 0 0 15px rgba(241, 245, 249, 0.20), 0 0 30px rgba(241, 245, 249, 0.13);
+    }
+    .rarity-1:hover {
+      box-shadow: 0 0 21px rgba(241, 245, 249, 0.31), 0 0 42px rgba(241, 245, 249, 0.20);
+    }
+    .rarity-2 { /* 2 级 绿色 */
+      background: rgba(52, 211, 153, 0.26);
+      border: 1px solid rgba(110, 231, 183, 0.72);
+      color: #d1fae5;
+      box-shadow: 0 0 15px rgba(110, 231, 183, 0.20), 0 0 30px rgba(110, 231, 183, 0.13);
+    }
+    .rarity-2:hover {
+      box-shadow: 0 0 21px rgba(110, 231, 183, 0.31), 0 0 42px rgba(110, 231, 183, 0.20);
+    }
+    .rarity-3 { /* 3 级 蓝色 */
+      background: rgba(14, 165, 233, 0.28);
+      border: 1px solid rgba(56, 189, 248, 0.80);
+      color: #e0f2fe;
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.20), 0 0 30px rgba(56, 189, 248, 0.13);
+    }
+    .rarity-3:hover {
+      box-shadow: 0 0 21px rgba(56, 189, 248, 0.31), 0 0 42px rgba(56, 189, 248, 0.20);
+    }
+    .rarity-4 { /* 4 级 紫色 */
+      background: rgba(168, 85, 247, 0.28);
+      border: 1px solid rgba(192, 132, 252, 0.80);
+      color: #f3e8ff;
+      box-shadow: 0 0 15px rgba(192, 132, 252, 0.20), 0 0 30px rgba(192, 132, 252, 0.13);
+    }
+    .rarity-4:hover {
+      box-shadow: 0 0 21px rgba(192, 132, 252, 0.31), 0 0 42px rgba(192, 132, 252, 0.20);
+    }
+    .rarity-5 { /* 5 级 橙色 */
+      background: rgba(249, 115, 22, 0.32);
+      border: 1px solid rgba(251, 146, 60, 0.90);
+      color: #ffedd5;
+      box-shadow: 0 0 15px rgba(251, 146, 60, 0.28), 0 0 30px rgba(251, 146, 60, 0.18);
+    }
+    .rarity-5:hover {
+      box-shadow: 0 0 21px rgba(251, 146, 60, 0.43), 0 0 42px rgba(251, 146, 60, 0.28);
+    }
+    .rarity-6 { /* 6 级 红色 */
+      background: rgba(239, 68, 68, 0.30);
+      border: 1px solid rgba(248, 113, 113, 0.88);
+      color: #fee2e2;
+      box-shadow: 0 0 15px rgba(248, 113, 113, 0.28), 0 0 30px rgba(248, 113, 113, 0.18);
+    }
+    .rarity-6:hover {
+      box-shadow: 0 0 21px rgba(248, 113, 113, 0.43), 0 0 42px rgba(248, 113, 113, 0.28);
+    }
+    .rarity-7 { /* 7 级 金色（最高） */
+      background: rgba(245, 158, 11, 0.34);
+      border: 1px solid rgba(251, 191, 36, 0.95);
+      color: #fef3c7;
+      box-shadow: 0 0 15px rgba(251, 191, 36, 0.28), 0 0 30px rgba(251, 191, 36, 0.18);
+    }
+    .rarity-7:hover {
+      box-shadow: 0 0 21px rgba(251, 191, 36, 0.43), 0 0 42px rgba(251, 191, 36, 0.28);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0b0d18] text-slate-100">
+
+  <!-- 顶部固定导航栏 + 版本号 + 固定搜索框 -->
+  <header class="sticky top-0 z-30 h-[56px] bg-[#121528] border-b border-violet-500/25 shadow-lg">
+    <div class="max-w-7xl mx-auto h-full px-3 sm:px-4 flex items-center justify-between gap-2 sm:gap-4">
+      <!-- 左侧 Logo、版本号与导航 -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button onclick="switchView('home')" class="flex items-center gap-2 text-left cursor-pointer group">
+          <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center text-base shadow-md">🐾</span>
+          <span class="hidden sm:inline font-extrabold tracking-tight text-sm md:text-base bg-gradient-to-r from-violet-200 via-blue-200 to-amber-200 bg-clip-text text-transparent">猫猫大陆</span>
+          <span id="appVersionBadge" class="hidden md:inline-flex items-center px-1.5 py-0.5 rounded-md bg-violet-500/20 border border-violet-400/35 text-[10px] font-bold text-violet-200 tracking-wide">v1.2.0</span>
+        </button>
+        <nav class="flex items-center gap-1 ml-1">
+          <button id="nav-home" onclick="switchView('home')" class="nav-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">首页</button>
+          <button id="nav-players" onclick="switchView('players')" class="nav-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">猫猫面板总览</button>
+          <button id="nav-tournaments" onclick="switchView('tournaments')" class="nav-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">锦标赛总览</button>
+        </nav>
+      </div>
+
+      <!-- 中间固定全局搜索框 -->
+      <div class="relative flex-1 max-w-md min-w-[120px]">
+        <div class="relative">
+          <input
+            id="globalSearchInput"
+            type="text"
+            placeholder="搜索角色、物品、技能..."
+            oninput="handleSearch(this.value)"
+            onfocus="handleSearch(this.value)"
+            class="w-full h-9 pl-8 pr-3 rounded-xl bg-[#0b0d18] border border-violet-400/30 focus:border-violet-400 focus:outline-none text-xs sm:text-sm text-slate-100 placeholder-slate-500 transition"
+          />
+          <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">🔍</span>
+        </div>
+        <!-- 搜索结果下拉面板 -->
+        <div id="searchResultsPanel" class="hidden absolute left-0 right-0 top-[42px] max-h-80 overflow-y-auto bg-[#151930] border border-violet-400/35 rounded-2xl shadow-2xl p-2 z-50"></div>
+      </div>
+
+      <!-- 右侧导入与模式徽章 -->
+      <div class="flex items-center gap-2 shrink-0">
+        <label class="cursor-pointer inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-xs font-semibold transition">
+          <span>📂</span>
+          <span class="hidden md:inline">导入文件夹</span>
+          <input type="file" webkitdirectory directory multiple class="hidden" onchange="handleLocalFolderImport(event)" />
+        </label>
+        <span id="modeBadge" class="hidden sm:inline-flex items-center px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[10px] font-semibold text-slate-300">预览模式</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主内容区 -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-4 pt-3 pb-10">
+
+    <!-- 视图 1：首页 -->
+    <section id="view-home" class="space-y-6">
+      <div class="rounded-3xl bg-gradient-to-br from-[#1b1f3b] via-[#151930] to-[#231d2b] border border-violet-500/25 p-6 sm:p-8 shadow-xl">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">欢迎来到猫猫大陆</h1>
+            <p class="text-sm text-slate-300 mt-1.5">世界角色资料库 · 物品技能图鉴 · 锦标赛战绩排行榜</p>
+          </div>
+          <label class="cursor-pointer self-start inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-violet-600 hover:bg-violet-500 text-white text-sm font-semibold shadow-lg shadow-violet-900/40 transition">
+            📂 导入本地文件夹
+            <input type="file" webkitdirectory directory multiple class="hidden" onchange="handleLocalFolderImport(event)" />
+          </label>
+        </div>
+      </div>
+
+      <!-- 功能入口卡片 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <button onclick="switchView('players')" class="text-left rounded-2xl bg-[#151930] hover:bg-[#1c2140] border border-blue-400/25 hover:border-blue-400/55 p-5 transition cursor-pointer group shadow-lg">
+          <div class="flex items-center justify-between">
+            <span class="text-3xl">🪪</span>
+            <span id="homeCatCountBadge" class="px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-200 text-xs font-semibold">Player 1 · NPC 0</span>
+          </div>
+          <h2 class="text-lg font-bold text-white mt-3 group-hover:text-blue-200 transition">猫猫面板总览</h2>
+          <p class="text-xs text-slate-400 mt-1">查看玩家与 NPC 的基本资讯、物品装备、技能法术与战绩记录。</p>
+        </button>
+
+        <button onclick="switchView('tournaments')" class="text-left rounded-2xl bg-[#151930] hover:bg-[#1c2140] border border-amber-400/25 hover:border-amber-400/55 p-5 transition cursor-pointer group shadow-lg">
+          <div class="flex items-center justify-between">
+            <span class="text-3xl">🏆</span>
+            <span class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-200 text-xs font-semibold">5 款已接入</span>
+          </div>
+          <h2 class="text-lg font-bold text-white mt-3 group-hover:text-amber-200 transition">锦标赛总览</h2>
+          <p class="text-xs text-slate-400 mt-1">老猫酒馆、夜猫赌城、魔术捉猫等比赛排行榜，支持多维度排序。</p>
+        </button>
+
+        <div class="rounded-2xl bg-[#131628]/70 border border-slate-700/60 p-5 shadow-lg opacity-80">
+          <div class="flex items-center justify-between">
+            <span class="text-3xl">🗺️</span>
+            <span class="px-2.5 py-1 rounded-full bg-slate-700/60 text-slate-300 text-xs font-semibold">筹备中</span>
+          </div>
+          <h2 class="text-lg font-bold text-slate-200 mt-3">世界百科与地图</h2>
+          <p class="text-xs text-slate-400 mt-1">地点势力、规则文档与周结算归档，后续逐步开放。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 视图 2：猫猫面板总览 & 猫猫面板 -->
+    <section id="view-players" class="hidden">
+      <!-- 猫猫面板总览（列表模式） -->
+      <div id="catListMode" class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <button id="catTabAll" onclick="switchCatRoleFilter('all')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">全部</button>
+            <button id="catTabPlayer" onclick="switchCatRoleFilter('player')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">Player 玩家</button>
+            <button id="catTabNpc" onclick="switchCatRoleFilter('npc')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">NPC 非玩家角色</button>
+          </div>
+          <div id="catListSummary" class="text-xs text-slate-400"></div>
+        </div>
+        <div id="catCardsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4"></div>
+      </div>
+
+      <!-- 猫猫面板（详情模式） -->
+      <div id="catDetailMode" class="hidden">
+        <div class="flex flex-col lg:flex-row items-start gap-4">
+          <!-- 左侧固定栏：头像 + 名字（已移除下方气泡） + 资讯表 -->
+          <aside class="w-full lg:w-72 shrink-0 lg:sticky lg:top-[56px] z-10 lg:pt-1">
+            <div class="rounded-2xl bg-[#121628] border border-violet-400/25 p-4 shadow-xl space-y-4">
+              <div class="flex flex-col items-center text-center">
+                <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl overflow-hidden bg-[#0b0d18] border border-violet-400/35 shadow-inner flex items-center justify-center">
+                  <img id="detailCatAvatar" src="" alt="avatar" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/300x300/1b1f3b/e2e8f0?text=Cat'" />
+                </div>
+                <h2 id="detailCatName" class="text-xl font-extrabold text-white mt-3"></h2>
+              </div>
+              <!-- 资讯表格 -->
+              <div id="detailInfoTable" class="divide-y divide-white/10 rounded-xl bg-[#0b0d18]/70 border border-white/10 overflow-hidden text-xs"></div>
+            </div>
+          </aside>
+
+          <!-- 右侧滚动区：顶盖实体遮罩固定栏 + 统一包裹子分类 -->
+          <div class="flex-1 w-full min-w-0">
+            <div class="sticky top-[56px] z-20 bg-[#0b0d18] pt-1">
+              <div class="bg-[#0f1324] rounded-t-2xl p-3 flex flex-wrap items-center justify-between gap-2 border border-b-0 border-blue-400/30 shadow-md">
+                <div class="flex flex-wrap items-center gap-2">
+                  <button onclick="backToCatList()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#171b33] hover:bg-violet-600/35 border border-violet-400/35 text-xs font-semibold text-violet-100 transition cursor-pointer">
+                    ← 返回总览
+                  </button>
+                  <div class="w-px h-5 bg-white/10 hidden sm:block"></div>
+                  <div id="detailGroupTabs" class="flex flex-wrap gap-2"></div>
+                </div>
+                <div id="detailCountSummary" class="text-xs text-slate-400"></div>
+              </div>
+            </div>
+            <div class="bg-[#121628] rounded-b-2xl rounded-t-none p-4 border border-t border-blue-400/25 relative z-10">
+              <div id="detailCategoriesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 视图 3：锦标赛总览 & 游戏排行榜 -->
+    <section id="view-tournaments" class="hidden">
+      <!-- 锦标赛总览 -->
+      <div id="tournamentMenuMode" class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl font-extrabold text-white">锦标赛总览</h2>
+            <p class="text-xs text-slate-400 mt-0.5">点击已接入的游戏查看排行榜与战绩统计</p>
+          </div>
+        </div>
+        <div id="tournamentMenuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- 游戏排行榜 -->
+      <div id="tournamentDetailMode" class="hidden space-y-4">
+        <div class="max-w-3xl mx-auto bg-[#121628] border border-amber-400/30 rounded-2xl p-4 shadow-lg">
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="backToTournamentMenu()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#171b33] hover:bg-violet-600/35 border border-violet-400/35 text-xs font-semibold text-violet-100 transition cursor-pointer shrink-0">
+              ← 返回总览
+            </button>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 id="trTitle" class="text-lg sm:text-xl font-extrabold text-amber-200 flex items-center gap-2"></h2>
+                <div class="flex items-center gap-1.5 text-xs flex-wrap">
+                  <span id="trReleaseBadge" class="hidden px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 font-semibold"></span>
+                  <span id="trUpdatedBadge" class="px-2.5 py-0.5 rounded-full bg-violet-500/20 border border-violet-400/30 text-violet-200 font-semibold"></span>
+                  <span id="trRoundsBadge" class="px-2.5 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 font-semibold"></span>
+                </div>
+              </div>
+              <p id="trSubtitle" class="text-xs text-slate-400 mt-1"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="max-w-3xl mx-auto rounded-2xl bg-[#121628] border border-white/10 overflow-hidden shadow-xl">
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead>
+                <tr class="bg-[#1a1f38] text-slate-200 border-b border-white/10">
+                  <th class="py-3 px-4 font-bold text-center w-16">排名</th>
+                  <th class="py-3 px-4 font-bold">玩家</th>
+                  <th class="py-3 px-4 font-bold text-right cursor-pointer hover:text-amber-200 transition select-none" onclick="sortTournament('score')">
+                    <span id="thScoreLabel">积分</span> <span id="sortIcon-score" class="text-xs">▼</span>
+                  </th>
+                  <th class="py-3 px-4 font-bold text-right cursor-pointer hover:text-amber-200 transition select-none" onclick="sortTournament('wins')">
+                    胜场 <span id="sortIcon-wins" class="text-xs opacity-40">↕</span>
+                  </th>
+                  <th class="py-3 px-4 font-bold text-right cursor-pointer hover:text-amber-200 transition select-none" onclick="sortTournament('games')">
+                    <span id="thCol5Label">场次</span> <span id="sortIcon-games" class="text-xs opacity-40">↕</span>
+                  </th>
+                  <th class="py-3 px-4 font-bold text-right cursor-pointer hover:text-amber-200 transition select-none" onclick="sortTournament('power')">
+                    <span id="thPowerLabel">酒力</span> <span id="sortIcon-power" class="text-xs opacity-40">↕</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="tournamentTableBody" class="divide-y divide-white/5"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 轻提示 Toast -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-2xl bg-[#1a1f38] border border-violet-400/40 text-xs sm:text-sm text-violet-100 shadow-2xl"></div>
+
+  <script>
+    // =========================================================================
+    // 1. 全局配置与状态
+    // =========================================================================
+    const APP_VERSION = 'v1.2.1';
+
+    const GROUP_LABEL = {
+      all: '全部',
+      item: '物品',
+      skill: '技能',
+      other: '其他'
+    };
+
+    let currentView = 'home';
+    let catRoleFilter = 'all';
+    let selectedCatItem = null;
+    let activeDetailGroup = 'all';
+
+    let activeTournamentId = null;
+    let trSortKey = 'score';
+    let trSortAsc = false;
+
+    const imageBlobMap = new Map();
+
+    // 内置示例角色（招打猫_3.json 结构）
+    let playersData = [
+      {
+        _role: 'player',
+        player: '招财猫',
+        info: {
+          name: '招打猫',
+          image: '招打猫.png',
+          'Birthday 降生日': '2024/09/14',
+          'Bells 猫铃': '96,273',
+          'Peanuts 花生米': '129'
+        },
+        categories: {
+          'Item 物品': {
+            'Book 书籍': ['5|《占星猫传奇故事集》|传记', '1|《废猫文学》|笔记', '4|《废猫炼气诀》|魔法书'],
+            'Carrier 载具': ['7|天虎冲锋车|300'],
+            'Firearm 枪械火炮': ['1|AWM狙击枪x2|3', '6|RPG火箭筒|1', '7|红眼一号|2'],
+            'Pet 宠物': ['0|本木', '3|流浪狗子', '4|老鹰', '5|雪精灵', '6|奴隶猫保镖'],
+            'Weapon 冷兵器': ['7|废猫斩天剑<color=cyan>(主)</color>|2', '1|黑猫铁棍<color=cyan>(副)</color>|1', '7|血滴子<color=cyan>(副)</color>|1']
+          },
+          'Skill 技能': {
+            'Adventure 探险': ['0|离析', '4|闪现', '3|死猫浮潜', '1|猫猫隐身术', '2|航海'],
+            'Firearm Skill 枪炮技能': ['7|红眼充能|2|+70/分', '7|红色十日|2|瞬发、极远'],
+            'Magic 魔术': ['1|手法', '1|精确控制', '1|易容', '1|镜子戏法', '1|烟雾弹'],
+            'Spell 法术': ['2|龙卷风|风|6|100', '1|火球术|火|5|100', '1|乱石利刺|土|6|80'],
+            'Talent 天赋': ['1|预知', '2|微观', '2|社交', '2|超距感知', '2|灵猫反射']
+          },
+          'Other 其他': {
+            'Prestige 声望': ['0|大陆三基猫', '0|大陆三滑猫', '0|皇城VIP2'],
+            'Record 战绩': ['0|01/19 培顿城大赛车(14th)', '0|10/07 盲猫扑克(1st)', '0|10/06 盲猫扑克(2nd)']
+          }
+        }
+      }
+    ];
+
+    // 统一锦标赛注册表
+    const TOURNAMENT_CONFIG = {
+      tavern: {
+        id: 'tavern',
+        name: '老猫酒馆',
+        icon: '🍺',
+        fileName: '老猫酒馆对战记录.json',
+        scoreLabel: '积分',
+        powerLabel: '酒力',
+        formulaText: '酒力 = 2 × 积分 ÷ 场次',
+        updated: '12/24',
+        calcPower: (score, games) => (games > 0 ? (2 * score) / games : 0),
+        data: {
+          matches: [
+            { round: 1, scores: { 夏齐: 8, 小铭: 4, 芙芙: 14, 尘楠: 2 } },
+            { round: 2, scores: { 夏齐: 8, 芙芙: 14, 染柒: 4, 尘楠: 2 } },
+            { round: 3, scores: { 夏齐: 7, 小铭: 4, 尘楠: 2 } },
+            { round: 4, scores: { 夏齐: 7, 小铭: 4, 狗子: 2 } },
+            { round: 5, scores: { 夏齐: 7, 小铭: 4, 齐夏: 2, 狗子: 1 } }
+          ]
+        }
+      },
+      casino: {
+        id: 'casino',
+        name: '夜猫赌城',
+        icon: '🎰',
+        fileName: '夜猫赌城对战记录.json',
+        scoreLabel: '总分',
+        powerLabel: '场均',
+        formulaText: '场均 = 总分 ÷ 场次',
+        updated: '最新',
+        calcPower: (score, games) => (games > 0 ? score / games : 0),
+        data: {
+          matches: [
+            { round: 1, scores: { 模拟器: 2100, 夏齐: 3100, 芙芙: 1700, 狗子: 1400, 李火旺: 2200 } },
+            { round: 2, scores: { 模拟器: 1200, 夏齐: 1400, 芙芙: 2200, 狗子: 2100, 本木: 2200 } },
+            { round: 3, scores: { 模拟器: 1600, 夏齐: 700, 狗子: 1600, 南泽: 1900, 本木: 2200 } }
+          ]
+        }
+      },
+      magic_cat: {
+        id: 'magic_cat',
+        name: '魔术捉猫',
+        icon: '🎩',
+        fileName: '魔术捉猫对战记录.json',
+        scoreLabel: '总分',
+        powerLabel: '场均',
+        formulaText: '场均 = 总分 ÷ 场次（0 分计入场次）',
+        updated: '最新',
+        calcPower: (score, games) => (games > 0 ? score / games : 0),
+        data: {
+          matches: [
+            { round: 1, scores: { 芙芙: 6, 夏齐: 5, 狗子: 29, 染柒: 0 } },
+            { round: 2, scores: { 芙芙: 4, 夏齐: 5, 李火旺: 31, 狗子: 0 } },
+            { round: 3, scores: { 芙芙: 9, 李火旺: 9, 模拟器: 10, 风光: 12 } }
+          ]
+        }
+      },
+      yizhan: { id: 'yizhan', name: '驿站风云', icon: '🐎', ready: false },
+      leiqu: { id: 'leiqu', name: '雷区突击', icon: '💣', ready: false },
+      dicheng: { id: 'dicheng', name: '地城争夺', icon: '🏰', ready: false },
+      fuji: { id: 'fuji', name: '伏击迷局', icon: '🕵️', ready: false },
+      guizu: { id: 'guizu', name: '贵族战场', icon: '👑', ready: false },
+      trade: { id: 'trade', name: '皇家商贸战', icon: '⚓', ready: false },
+      breaker: {
+        id: 'breaker',
+        name: '猫猫破坏者',
+        icon: '💥',
+        mode: 'winloss',
+        fileName: '猫猫破坏者对战记录.json',
+        scoreLabel: '积分',
+        col5Label: '败场',
+        powerLabel: '胜率',
+        formulaText: '积分 = 胜场 × 3 + 败场（排序：积分 > 胜场 > 胜率）',
+        releaseDate: '2024-08-23',
+        updated: '12/13',
+        data: {
+          releaseDate: '2024-08-23',
+          matches: [
+            { round: 1, date: '2024-08-23', winner: '本木', loser: '模拟器' },
+            { round: 2, date: '2024-08-23', winner: '模拟器', loser: '本木' },
+            { round: 3, date: '2024-09-05', winner: '模拟器', loser: '桐生战兔' },
+            { round: 4, date: '2024-09-06', winner: '模拟器', loser: '芙芙' },
+            { round: 5, date: '2024-09-07', winner: '芙芙', loser: '木木' }
+          ]
+        }
+      },
+      architect: {
+        id: 'architect',
+        name: '猫猫建筑师',
+        icon: '🏗️',
+        mode: 'winloss',
+        fileName: '猫猫建筑师对战记录.json',
+        scoreLabel: '积分',
+        col5Label: '败场',
+        powerLabel: '胜率',
+        formulaText: '积分 = 胜场 × 3 + 败场（排序：积分 > 胜场 > 胜率）',
+        releaseDate: '2025-01-31',
+        updated: '04/11',
+        data: {
+          releaseDate: '2025-01-31',
+          matches: [
+            { round: 1, date: '2025-01-31', winner: '芙芙', loser: '狗子' },
+            { round: 2, date: '2025-01-31', winner: '芙芙', loser: '夏齐' },
+            { round: 3, date: '2025-01-31', winner: '夏齐', loser: '芙芙' },
+            { round: 4, date: '2025-01-31', winner: '狗子', loser: '本木' },
+            { round: 5, date: '2025-01-31', winner: '模拟器', loser: '牢活' }
+          ]
+        }
+      }
+    };
+
+    // =========================================================================
+    // 2. 通用工具函数
+    // =========================================================================
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => box.classList.add('hidden'), 2600);
+    }
+
+    function stripRichText(str) {
+      return String(str || '').replace(/<\/?color[^>]*>/gi, '').trim();
+    }
+
+    function getCatName(cat) {
+      return (cat && cat.info && cat.info.name) || (cat && cat.name) || '未命名';
+    }
+
+    function getCatImage(cat) {
+      return (cat && cat.info && cat.info.image) || (cat && cat.image) || '';
+    }
+
+    function getAvatarSrc(cat) {
+      const img = getCatImage(cat);
+      if (!img) return 'https://placehold.co/300x300/1b1f3b/e2e8f0?text=' + encodeURIComponent(getCatName(cat).slice(0, 2));
+      if (imageBlobMap.has(img)) return imageBlobMap.get(img);
+      const base = img.split('/').pop();
+      if (imageBlobMap.has(base)) return imageBlobMap.get(base);
+      if (window.MODE === 'local') return `/猫猫面板/头像/${encodeURIComponent(base)}`;
+      return 'https://placehold.co/300x300/1b1f3b/e2e8f0?text=' + encodeURIComponent(getCatName(cat).slice(0, 2));
+    }
+
+    function parsePipeEntry(raw) {
+      const clean = stripRichText(raw);
+      const parts = clean.split('|');
+      let rarity = 0;
+      let name = clean;
+      let extra = '';
+      if (parts.length >= 2 && /^[0-7]$/.test(parts[0].trim())) {
+        rarity = parseInt(parts[0].trim(), 10);
+        name = parts[1].trim();
+        extra = parts.slice(2).join(' · ').trim();
+      } else if (parts.length >= 2) {
+        name = parts[0].trim();
+        extra = parts.slice(1).join(' · ').trim();
+      }
+      return { rarity, name, extra };
+    }
+
+    function classifyGroupKey(key) {
+      const k = String(key || '').toLowerCase();
+      if (k.includes('item') || k.includes('物品')) return 'item';
+      if (k.includes('skill') || k.includes('技能')) return 'skill';
+      return 'other';
+    }
+
+    function iteratePlayerCategories(categories, callback) {
+      if (!categories || typeof categories !== 'object') return;
+      for (const [topKey, topVal] of Object.entries(categories)) {
+        if (Array.isArray(topVal)) {
+          if (topVal.length > 0) callback(classifyGroupKey(topKey), topKey, topVal);
+        } else if (topVal && typeof topVal === 'object') {
+          const group = classifyGroupKey(topKey);
+          for (const [subKey, subVal] of Object.entries(topVal)) {
+            if (Array.isArray(subVal) && subVal.length > 0) {
+              callback(group, subKey, subVal);
+            }
+          }
+        }
+      }
+    }
+
+    function dedupeCats(list) {
+      const seen = new Set();
+      return list.filter(cat => {
+        const key = `${cat._role || 'player'}::${getCatName(cat)}`;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+    }
+
+    // =========================================================================
+    // 3. 视图切换
+    // =========================================================================
+    function switchView(view) {
+      currentView = view;
+      ['home', 'players', 'tournaments'].forEach(v => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.classList.toggle('hidden', v !== view);
+        const nav = document.getElementById('nav-' + v);
+        if (nav) {
+          nav.className = 'nav-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ' +
+            (v === view
+              ? 'bg-violet-600/35 text-violet-100 border border-violet-400/45'
+              : 'text-slate-300 hover:bg-white/10 border border-transparent');
+        }
+      });
+
+      if (view === 'players') {
+        renderPlayersView();
+      } else if (view === 'tournaments') {
+        if (activeTournamentId && TOURNAMENT_CONFIG[activeTournamentId] && TOURNAMENT_CONFIG[activeTournamentId].data) {
+          openTournament(activeTournamentId);
+        } else {
+          renderTournamentMenu();
+        }
+      }
+    }
+
+    // =========================================================================
+    // 4. 猫猫面板总览 & 猫猫面板渲染
+    // =========================================================================
+    function updateHomeCatBadges() {
+      const badge = document.getElementById('homeCatCountBadge');
+      if (!badge) return;
+      const playerCount = playersData.filter(c => (c._role || 'player') === 'player').length;
+      const npcCount = playersData.filter(c => c._role === 'npc').length;
+      badge.textContent = `Player ${playerCount} · NPC ${npcCount}`;
+    }
+
+    function switchCatRoleFilter(role) {
+      catRoleFilter = role;
+      renderPlayersView();
+    }
+
+    function openCatDetail(cat) {
+      selectedCatItem = cat;
+      activeDetailGroup = 'all';
+      renderPlayersView();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function backToCatList() {
+      selectedCatItem = null;
+      renderPlayersView();
+    }
+
+    function switchDetailGroupTab(group) {
+      activeDetailGroup = group;
+      if (selectedCatItem) renderSelectedCatDetail(selectedCatItem);
+    }
+
+    function renderPlayersView() {
+      const listMode = document.getElementById('catListMode');
+      const detailMode = document.getElementById('catDetailMode');
+      if (!listMode || !detailMode) return;
+
+      if (selectedCatItem) {
+        listMode.classList.add('hidden');
+        detailMode.classList.remove('hidden');
+        renderSelectedCatDetail(selectedCatItem);
+        return;
+      }
+
+      detailMode.classList.add('hidden');
+      listMode.classList.remove('hidden');
+
+      ['all', 'player', 'npc'].forEach(r => {
+        const btn = document.getElementById('catTab' + r.charAt(0).toUpperCase() + r.slice(1));
+        if (!btn) return;
+        btn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ' +
+          (catRoleFilter === r
+            ? 'bg-blue-500/30 text-blue-100 border border-blue-400/50'
+            : 'bg-[#151930] text-slate-300 border border-white/10 hover:border-white/25');
+      });
+
+      const filtered = playersData.filter(c => catRoleFilter === 'all' ? true : (c._role || 'player') === catRoleFilter);
+      const summary = document.getElementById('catListSummary');
+      if (summary) summary.textContent = `共 ${filtered.length} 位角色`;
+
+      const grid = document.getElementById('catCardsGrid');
+      if (!grid) return;
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 text-sm">暂无该分类的角色数据</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(cat => {
+        const name = getCatName(cat);
+        const isNpc = cat._role === 'npc';
+        const src = getAvatarSrc(cat);
+        const encodedIdx = playersData.indexOf(cat);
+        const badgeHtml = isNpc
+          ? `<span class="mt-1.5 inline-flex items-center px-2 py-0.5 rounded-full bg-violet-500/20 border border-violet-400/45 text-[10px] font-semibold text-violet-200">NPC 非玩家角色</span>`
+          : `<span class="mt-1.5 inline-flex items-center px-2 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/45 text-[10px] font-semibold text-blue-200">Player 玩家</span>`;
+        return `
+          <button onclick="openCatDetail(playersData[${encodedIdx}])" class="text-left rounded-2xl bg-[#151930] hover:bg-[#1c2140] border border-white/10 hover:border-violet-400/50 p-3 transition cursor-pointer group shadow-md">
+            <div class="aspect-square w-full rounded-xl overflow-hidden bg-[#0b0d18] border border-white/5">
+              <img src="${src}" alt="${name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://placehold.co/300x300/1b1f3b/e2e8f0?text=${encodeURIComponent(name.slice(0,2))}'" />
+            </div>
+            <div class="mt-2.5 flex flex-col items-start">
+              <div class="font-bold text-sm text-white truncate w-full">${name}</div>
+              ${badgeHtml}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderSelectedCatDetail(cat) {
+      const avatar = document.getElementById('detailCatAvatar');
+      const nameEl = document.getElementById('detailCatName');
+      const infoTable = document.getElementById('detailInfoTable');
+      const tabsEl = document.getElementById('detailGroupTabs');
+      const countEl = document.getElementById('detailCountSummary');
+      const gridEl = document.getElementById('detailCategoriesGrid');
+
+      const name = getCatName(cat);
+      const isNpc = cat._role === 'npc';
+      if (avatar) avatar.src = getAvatarSrc(cat);
+      if (nameEl) nameEl.textContent = name;
+
+      // 构建左侧资讯行
+      const infoRows = [];
+      if (isNpc) {
+        infoRows.push(['NPC 非玩家角色', name]);
+      } else {
+        infoRows.push(['Player 玩家', cat.player || name]);
+      }
+      if (cat.info && typeof cat.info === 'object') {
+        for (const [k, v] of Object.entries(cat.info)) {
+          if (k === 'name' || k === 'image') continue;
+          infoRows.push([k, v]);
+        }
+      }
+      if (infoTable) {
+        infoTable.innerHTML = infoRows.map(([k, v]) => `
+          <div class="flex items-center justify-between gap-2 px-3 py-2">
+            <span class="text-slate-400 shrink-0">${k}</span>
+            <span class="text-slate-100 font-semibold text-right break-all">${v}</span>
+          </div>
+        `).join('');
+      }
+
+      // 收集分类
+      const buckets = { item: [], skill: [], other: [] };
+      iteratePlayerCategories(cat.categories, (group, title, list) => {
+        if (!buckets[group]) buckets[group] = [];
+        buckets[group].push({ group, title, list });
+      });
+
+      const counts = {
+        all: buckets.item.length + buckets.skill.length + buckets.other.length,
+        item: buckets.item.length,
+        skill: buckets.skill.length,
+        other: buckets.other.length
+      };
+
+      if (tabsEl) {
+        tabsEl.innerHTML = ['all', 'item', 'skill', 'other'].map(key => {
+          const active = activeDetailGroup === key;
+          return `
+            <button onclick="switchDetailGroupTab('${key}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
+              active
+                ? 'bg-blue-500/35 text-blue-100 border border-blue-400/55'
+                : 'bg-[#171b33] text-slate-300 border border-white/10 hover:bg-white/10'
+            }">${GROUP_LABEL[key]} <span class="opacity-70 ml-0.5">${counts[key]}</span></button>
+          `;
+        }).join('');
+      }
+
+      const shownCards = activeDetailGroup === 'all'
+        ? [...buckets.item, ...buckets.skill, ...buckets.other]
+        : (buckets[activeDetailGroup] || []);
+
+      if (countEl) countEl.textContent = `显示 ${shownCards.length} 个子分类`;
+
+      if (gridEl) {
+        if (shownCards.length === 0) {
+          gridEl.innerHTML = `<div class="col-span-full text-center py-10 text-slate-400 text-sm">该分类下暂无内容</div>`;
+          return;
+        }
+        const GROUP_BADGE_STYLE = {
+          item: 'bg-blue-500/25 border-blue-400/50 text-blue-200',
+          skill: 'bg-violet-500/25 border-violet-400/50 text-violet-200',
+          other: 'bg-amber-500/25 border-amber-400/50 text-amber-200'
+        };
+        gridEl.innerHTML = shownCards.map(card => {
+          const groupLabel = GROUP_LABEL[card.group] || '其他';
+          const badgeStyle = GROUP_BADGE_STYLE[card.group] || GROUP_BADGE_STYLE.other;
+          const bubbles = card.list.map(raw => {
+            const p = parsePipeEntry(raw);
+            return `
+              <span class="rarity-${p.rarity} inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border text-xs font-medium leading-snug">
+                <span>${p.name}</span>
+                ${p.extra ? `<span class="opacity-80 text-[11px]">${p.extra}</span>` : ''}
+              </span>
+            `;
+          }).join('');
+          return `
+            <div class="rounded-2xl bg-[#0f101f] border border-white/10 p-3.5 shadow-sm">
+              <div class="flex items-center justify-between gap-2 mb-2.5 pb-2 border-b border-white/5">
+                <h3 class="text-xs sm:text-sm font-bold text-slate-100 truncate">${card.title}</h3>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="px-2 py-0.5 rounded-full border text-[10px] font-semibold ${badgeStyle}">${groupLabel}</span>
+                  <span class="px-1.5 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-semibold">${card.list.length}</span>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-1.5">${bubbles}</div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    // =========================================================================
+    // 5. 锦标赛总览 & 游戏排行榜
+    // =========================================================================
+    function renderTournamentMenu() {
+      document.getElementById('tournamentMenuMode').classList.remove('hidden');
+      document.getElementById('tournamentDetailMode').classList.add('hidden');
+
+      const grid = document.getElementById('tournamentMenuGrid');
+      if (!grid) return;
+      grid.innerHTML = Object.values(TOURNAMENT_CONFIG).map(tr => {
+        const isReady = !!tr.data;
+        const roundCount = isReady ? (tr.data.matches || []).length : 0;
+        const releaseDate = (tr.data && tr.data.releaseDate) || tr.releaseDate || '';
+        const unitLabel = tr.mode === 'winloss' ? '场' : '桌';
+        if (isReady) {
+          return `
+            <button onclick="openTournament('${tr.id}')" class="text-left rounded-2xl bg-[#151930] hover:bg-[#1d2344] border border-amber-400/30 hover:border-amber-400/60 p-5 transition cursor-pointer shadow-lg group">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-3xl">${tr.icon}</span>
+                <span class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-200 text-xs font-semibold">${roundCount} ${unitLabel}</span>
+              </div>
+              <h3 class="text-lg font-bold text-white mt-3 group-hover:text-amber-200 transition">${tr.name}</h3>
+              <p class="text-xs text-slate-400 mt-1">${tr.formulaText}</p>
+              ${releaseDate ? `<p class="text-[11px] text-emerald-300/90 mt-2 font-medium">首发日：${releaseDate}</p>` : ''}
+            </button>
+          `;
+        }
+        return `
+          <div class="rounded-2xl bg-[#121526]/70 border border-slate-700/60 p-5 opacity-70">
+            <div class="flex items-center justify-between">
+              <span class="text-3xl grayscale opacity-70">${tr.icon}</span>
+              <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 text-xs font-semibold">待接入</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-300 mt-3">${tr.name}</h3>
+            <p class="text-xs text-slate-500 mt-1">等待导入对战记录 JSON</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openTournament(id) {
+      const tr = TOURNAMENT_CONFIG[id];
+      if (!tr || !tr.data) return;
+      activeTournamentId = id;
+      document.getElementById('tournamentMenuMode').classList.add('hidden');
+      document.getElementById('tournamentDetailMode').classList.remove('hidden');
+
+      document.getElementById('trTitle').textContent = `${tr.icon} ${tr.name}`;
+      document.getElementById('trSubtitle').textContent = tr.formulaText;
+      const releaseDate = (tr.data && tr.data.releaseDate) || tr.releaseDate || '';
+      const releaseBadge = document.getElementById('trReleaseBadge');
+      if (releaseBadge) {
+        if (releaseDate) {
+          releaseBadge.textContent = `首发 ${releaseDate}`;
+          releaseBadge.classList.remove('hidden');
+        } else {
+          releaseBadge.classList.add('hidden');
+        }
+      }
+      const matches = tr.data.matches || [];
+      let latestDate = '';
+      for (const m of matches) {
+        if (m.date && m.date > latestDate) latestDate = m.date;
+      }
+      document.getElementById('trUpdatedBadge').textContent = latestDate ? `最新 ${latestDate}` : `最新 ${tr.updated || '未知'}`;
+      const unitLabel = tr.mode === 'winloss' ? '场' : '桌';
+      document.getElementById('trRoundsBadge').textContent = `共 ${matches.length} ${unitLabel}`;
+      document.getElementById('thScoreLabel').textContent = tr.scoreLabel || '积分';
+      document.getElementById('thCol5Label').textContent = tr.col5Label || '场次';
+      document.getElementById('thPowerLabel').textContent = tr.powerLabel || '酒力';
+
+      renderTournamentTable(tr);
+    }
+
+    function backToTournamentMenu() {
+      activeTournamentId = null;
+      renderTournamentMenu();
+    }
+
+    function sortTournament(key) {
+      if (trSortKey === key) {
+        trSortAsc = !trSortAsc;
+      } else {
+        trSortKey = key;
+        trSortAsc = false;
+      }
+      if (activeTournamentId) renderTournamentTable(TOURNAMENT_CONFIG[activeTournamentId]);
+    }
+
+    function renderTournamentTable(tr) {
+      const isWinLoss = tr.mode === 'winloss';
+      const stats = {};
+      if (isWinLoss) {
+        for (const m of (tr.data.matches || [])) {
+          if (m.winner) {
+            if (!stats[m.winner]) stats[m.winner] = { player: m.winner, score: 0, wins: 0, games: 0, power: 0 };
+            stats[m.winner].wins += 1;
+          }
+          if (m.loser) {
+            if (!stats[m.loser]) stats[m.loser] = { player: m.loser, score: 0, wins: 0, games: 0, power: 0 };
+            stats[m.loser].games += 1; // winloss 模式下 games 暂存败场
+          }
+        }
+      } else {
+        for (const m of (tr.data.matches || [])) {
+          if (!m.scores) continue;
+          const vals = Object.values(m.scores).filter(v => typeof v === 'number');
+          const maxScore = vals.length ? Math.max(...vals) : null;
+          for (const [player, sc] of Object.entries(m.scores)) {
+            if (typeof sc !== 'number') continue;
+            if (!stats[player]) stats[player] = { player, score: 0, wins: 0, games: 0, power: 0 };
+            stats[player].score += sc;
+            stats[player].games += 1;
+            if (sc === maxScore) stats[player].wins += 1;
+          }
+        }
+      }
+
+      const rows = Object.values(stats).map(r => {
+        if (isWinLoss) {
+          const total = r.wins + r.games;
+          r.score = r.wins * 3 + r.games;
+          r.power = total > 0 ? (r.wins / total) * 100 : 0;
+        } else {
+          r.power = tr.calcPower(r.score, r.games);
+        }
+        return r;
+      });
+
+      const dir = trSortAsc ? 1 : -1;
+      rows.sort((a, b) => {
+        if (a[trSortKey] !== b[trSortKey]) return (a[trSortKey] - b[trSortKey]) * dir;
+        if (a.score !== b.score) return b.score - a.score;
+        if (a.wins !== b.wins) return b.wins - a.wins;
+        if (isWinLoss) {
+          if (a.power !== b.power) return b.power - a.power;
+          return a.games - b.games;
+        }
+        if (a.games !== b.games) return b.games - a.games;
+        return b.power - a.power;
+      });
+
+      ['score', 'wins', 'games', 'power'].forEach(k => {
+        const icon = document.getElementById('sortIcon-' + k);
+        if (!icon) return;
+        if (k === trSortKey) {
+          icon.textContent = trSortAsc ? '▲' : '▼';
+          icon.classList.remove('opacity-40');
+        } else {
+          icon.textContent = '↕';
+          icon.classList.add('opacity-40');
+        }
+      });
+
+      const tbody = document.getElementById('tournamentTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = rows.map((r, i) => {
+        const rank = i + 1;
+        const rankClass = rank === 1 ? 'text-amber-300 font-extrabold' : rank === 2 ? 'text-slate-200 font-bold' : rank === 3 ? 'text-orange-300 font-bold' : 'text-emerald-300 font-semibold';
+        const powerText = isWinLoss ? `${r.power.toFixed(1)}%` : r.power.toFixed(1);
+        return `
+          <tr class="hover:bg-white/5 transition">
+            <td class="py-2.5 px-4 text-center ${rankClass}">${rank}</td>
+            <td class="py-2.5 px-4 font-semibold text-white">${r.player}</td>
+            <td class="py-2.5 px-4 text-right font-bold text-amber-200 tabular-nums">${r.score}</td>
+            <td class="py-2.5 px-4 text-right font-semibold text-blue-300 tabular-nums">${r.wins}</td>
+            <td class="py-2.5 px-4 text-right text-slate-300 tabular-nums">${r.games}</td>
+            <td class="py-2.5 px-4 text-right font-semibold text-rose-300 tabular-nums">${powerText}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. 全局搜索（角色 + 物品技能反查）
+    // =========================================================================
+    function handleSearch(query) {
+      const panel = document.getElementById('searchResultsPanel');
+      if (!panel) return;
+      const q = (query || '').trim().toLowerCase();
+      if (!q) {
+        panel.classList.add('hidden');
+        return;
+      }
+
+      const hits = [];
+      playersData.forEach((cat, idx) => {
+        const catName = getCatName(cat);
+        if (catName.toLowerCase().includes(q) || (cat.player || '').toLowerCase().includes(q)) {
+          hits.push({ type: 'cat', label: catName, sub: cat._role === 'npc' ? 'NPC 角色' : `玩家：${cat.player || catName}`, idx });
+        }
+        iteratePlayerCategories(cat.categories, (_, subKey, list) => {
+          list.forEach(raw => {
+            const p = parsePipeEntry(raw);
+            if (p.name.toLowerCase().includes(q)) {
+              hits.push({ type: 'item', label: p.name, sub: `${catName} · ${subKey}`, idx });
+            }
+          });
+        });
+      });
+
+      panel.classList.remove('hidden');
+      if (hits.length === 0) {
+        panel.innerHTML = `<div class="p-3 text-center text-xs text-slate-400">未找到匹配结果</div>`;
+        return;
+      }
+      panel.innerHTML = hits.slice(0, 20).map(h => `
+        <button onclick="openSearchHit(${h.idx})" class="w-full text-left flex items-center justify-between gap-2 px-3 py-2 rounded-xl hover:bg-violet-500/20 transition cursor-pointer">
+          <span class="text-xs font-semibold text-white truncate">${h.type === 'cat' ? '🪪' : '✨'} ${h.label}</span>
+          <span class="text-[11px] text-slate-400 truncate shrink-0">${h.sub}</span>
+        </button>
+      `).join('');
+    }
+
+    function openSearchHit(idx) {
+      document.getElementById('searchResultsPanel').classList.add('hidden');
+      if (playersData[idx]) {
+        selectedCatItem = playersData[idx];
+        activeDetailGroup = 'all';
+        switchView('players');
+      }
+    }
+
+    document.addEventListener('click', e => {
+      const panel = document.getElementById('searchResultsPanel');
+      const input = document.getElementById('globalSearchInput');
+      if (panel && !panel.contains(e.target) && e.target !== input) {
+        panel.classList.add('hidden');
+      }
+    });
+
+    // =========================================================================
+    // 7. 本地自动加载（server.js 模式）与手动导入文件夹（严格过滤并去重）
+    // =========================================================================
+    async function handleLocalFolderImport(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      const newCats = [];
+      let trLoaded = 0;
+
+      for (const file of files) {
+        const path = (file.webkitRelativePath || file.name).replace(/\\/g, '/');
+        if (/\.(png|jpe?g|webp|gif)$/i.test(file.name)) {
+          imageBlobMap.set(file.name, URL.createObjectURL(file));
+          continue;
+        }
+        if (!file.name.endsWith('.json')) continue;
+        try {
+          const text = await file.text();
+          const json = JSON.parse(text);
+          // 匹配锦标赛文件
+          const matchedTr = Object.values(TOURNAMENT_CONFIG).find(t => t.fileName && file.name.includes(t.name));
+          if (matchedTr && json.matches) {
+            matchedTr.data = json;
+            trLoaded++;
+            continue;
+          }
+          // 严格只从 Player/玩家 或 NPC 目录读取角色 JSON，防止误吞其他文件
+          const isPlayerDir = /\/(Player|玩家)\/[^/]+\.json$/i.test(path);
+          const isNpcDir = /\/NPC\/[^/]+\.json$/i.test(path);
+          if ((isPlayerDir || isNpcDir) && (json.categories || json.info)) {
+            json._role = isNpcDir ? 'npc' : 'player';
+            newCats.push(json);
+          }
+        } catch (err) {
+          console.warn('解析失败:', file.name, err);
+        }
+      }
+
+      if (newCats.length > 0) {
+        playersData = dedupeCats(newCats);
+        updateHomeCatBadges();
+      }
+      showToast(`✅ 导入完成：角色 ${playersData.length} 位，锦标赛 ${trLoaded} 款`);
+      if (currentView === 'players') renderPlayersView();
+      if (currentView === 'tournaments') {
+        if (activeTournamentId) openTournament(activeTournamentId);
+        else renderTournamentMenu();
+      }
+    }
+
+    async function autoLoadLocalData() {
+      if (window.MODE !== 'local') return;
+      const modeBadge = document.getElementById('modeBadge');
+      if (modeBadge) {
+        modeBadge.textContent = '本地模式';
+        modeBadge.className = 'hidden sm:inline-flex items-center px-2 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-[10px] font-semibold text-emerald-200';
+      }
+
+      const loadedCats = [];
+      const playerDirs = ['猫猫面板/Player', '猫猫面板/玩家'];
+      for (const dir of playerDirs) {
+        try {
+          const res = await fetch(`/api/list?dir=${encodeURIComponent(dir)}`);
+          const data = await res.json();
+          const jsonFiles = (data.files || []).filter(x => x.endsWith('.json'));
+          if (jsonFiles.length > 0) {
+            for (const f of jsonFiles) {
+              const jr = await fetch(`/${dir}/${encodeURIComponent(f)}`);
+              const j = await jr.json();
+              j._role = 'player';
+              loadedCats.push(j);
+            }
+            break;
+          }
+        } catch (e) {}
+      }
+
+      try {
+        const res = await fetch(`/api/list?dir=${encodeURIComponent('猫猫面板/NPC')}`);
+        const data = await res.json();
+        for (const f of (data.files || []).filter(x => x.endsWith('.json'))) {
+          const jr = await fetch(`/猫猫面板/NPC/${encodeURIComponent(f)}`);
+          const j = await jr.json();
+          j._role = 'npc';
+          loadedCats.push(j);
+        }
+      } catch (e) {}
+
+      if (loadedCats.length > 0) {
+        playersData = dedupeCats(loadedCats);
+        updateHomeCatBadges();
+      }
+
+      for (const tr of Object.values(TOURNAMENT_CONFIG)) {
+        if (!tr.fileName) continue;
+        for (const prefix of ['', '锦标赛/']) {
+          try {
+            const res = await fetch(`/${prefix}${encodeURIComponent(tr.fileName)}`);
+            if (res.ok) {
+              tr.data = await res.json();
+              break;
+            }
+          } catch (e) {}
+        }
+      }
+
+      if (currentView === 'players') renderPlayersView();
+      if (currentView === 'tournaments') {
+        if (activeTournamentId) openTournament(activeTournamentId);
+        else renderTournamentMenu();
+      }
+      showToast(`🚀 本地数据已自动加载（${playersData.length} 位角色）`);
+    }
+
+    // 初始化
+    window.addEventListener('DOMContentLoaded', () => {
+      updateHomeCatBadges();
+      switchView('home');
+      autoLoadLocalData();
+    });
+  </script>
+</body>
+</html>

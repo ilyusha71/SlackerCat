@@ -1,0 +1,4 @@
+1|AWM狙击枪<color=cyan>(主)</color>|1
+5|埃里克森巨剑<color=cyan>(主)</color>|2
+4|海盗迅雷长弓<color=cyan>(主)</color>|2
+4|飞神匕首一对<color=cyan>(副)</color>|2
